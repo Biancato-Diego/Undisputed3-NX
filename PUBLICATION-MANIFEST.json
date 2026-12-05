@@ -2588,7 +2588,8 @@
     "console_performance_0136_verified": false,
     "runtime_updates": "https://github.com/Biancato-Diego/Undisputed3-NX/releases",
     "programming_languages_documented": true,
-    "download_guide": "docs/DOWNLOADS.md"
+    "download_guide": "docs/DOWNLOADS.md",
+    "checksums": "SHA-256 of published Git blob bytes"
   },
   "publication_files": [
     {
@@ -3133,7 +3134,7 @@
     },
     {
       "file": "docs/BUILD.md",
-      "sha256": "b8b2829d55d79dd9825b5c7cdb8f437b18a922f7e983253159c78d3e4b11226a"
+      "sha256": "f1cf335c5181c93578013eb7efcef3b9b36f3d0aeeabca989081bc7697ae1c62"
     },
     {
       "file": "docs/DOWNLOADS.md",
