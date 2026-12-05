@@ -1,6 +1,7 @@
 """Build AMD FSR1 EASU and RCAS as native deko3d fragment programs."""
 from pathlib import Path
 import subprocess,hashlib,json
+from fsr_exact_fast import constant_footprint_fast_path
 ROOT=Path(__file__).resolve().parent
 vendor=ROOT/'external/fidelityfx-fsr';out=ROOT/'build/fsr-093';out.mkdir(exist_ok=True)
 common='#version 450\n#define A_GPU 1\n#define A_GLSL 1\n'+(vendor/'ffx_a.h').read_text()
@@ -46,7 +47,10 @@ vec3 rgb;FsrEasuF(rgb,uvec2(gl_FragCoord.xy),a,b,c,d);color=vec4(rgb,1);}\n''',
 'rcas':'''void main(){uvec4 con;FsrRcasCon(con,params.allocation.z);vec3 rgb;FsrRcasF(rgb.r,rgb.g,rgb.b,uvec2(gl_FragCoord.xy),con);color=vec4(clamp(rgb,0,1),1);}\n'''}
 rows=[];header='#pragma once\n#include <cstdint>\nnamespace ufc3::gpu::fsr {\n'
 for name,callbacks in [('easu',easu),('easu_padded',easu_padded),('rcas',rcas)]:
- text=common+layout+callbacks+(vendor/'ffx_fsr1.h').read_text()+main['easu' if name=='easu_padded' else name]
+ upstream=(vendor/'ffx_fsr1.h').read_text()
+ if name in ('easu','easu_padded'):
+  upstream=constant_footprint_fast_path(upstream)
+ text=common+layout+callbacks+upstream+main['easu' if name=='easu_padded' else name]
  source=out/(name+'.frag');source.write_text(text)
  blob=out/(name+'.dksh')
  p=subprocess.run(['C:/devkitPro/tools/bin/uam.exe','-s','frag','-o',str(blob),str(source)],capture_output=True,text=True)

@@ -1,4 +1,4 @@
-# Snapshot 0.136 status
+# Snapshot 0.137 status
 
 ## Architecture
 
@@ -35,3 +35,7 @@ Recent preceding tests reported approximately 35–41 FPS in combat. The latest 
 - Career, tournaments, character creation, tutorials, and extended sessions are not comprehensively validated.
 
 Do not mark these issues or modes as fixed or fully supported without a corresponding console test. FPS display reports produced frames, not a direct count of simulation ticks or display refreshes.
+
+## Update0.137
+
+See [PERFORMANCE-0.137.md](PERFORMANCE-0.137.md) for the exact EASU shortcut, optional two-pass EASU output, minimum texture mip option, and the new0.136 observations. No new console FPS result or fix for the mat object, ring-card woman, submission UI, or background scaling is claimed.

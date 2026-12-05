@@ -1277,7 +1277,7 @@ void RenderDk::EscribirPasos() {
     dkMemBlockFlushCpuCache(bloque_pasos_, p.offset, kBytes);
     const uint8_t* rgba = static_cast<const uint8_t*>(dkMemBlockGetCpuAddr(bloque_pasos_)) + p.offset;
     const std::filesystem::path ruta =
-        rex::filesystem::GetExecutableFolder() / "capturas-0.136" /
+        rex::filesystem::GetExecutableFolder() / "capturas-0.137" /
         fmt::format("paso_c{}_{:02}_{:08X}_{}x{}.ppm", p.captura, p.numero, p.base, p.ancho, p.alto);
     int file_error=0;
     if(ufc3::gpu::capture::WritePpm(ruta.string().c_str(),rgba,kPasoAncho,kPasoAlto,file_error))
@@ -3047,7 +3047,9 @@ bool RenderDk::PintarSalida(DkImage& salida, uint32_t ancho_salida, uint32_t alt
   dkCmdBufBindDepthStencilState(cmd, &ds);
   dkCmdBufBindVtxAttribState(cmd, nullptr, 0);
   dkCmdBufBindVtxBufferState(cmd, nullptr, 0);
+  bool output_complete=false;
   #include "fsr_pass.inc"
+  if(!output_complete){
   const DkShader* shaders[2] = {&vs_salida_, fs};
   dkCmdBufBindShaders(cmd, DkStageFlag_GraphicsMask, shaders, 2);
   dkCmdBufBindUniformBuffer(cmd, DkStage_Fragment, 0, ubo.gpu, kBytesUboRampa);
@@ -3056,6 +3058,7 @@ bool RenderDk::PintarSalida(DkImage& salida, uint32_t ancho_salida, uint32_t alt
   dkCmdBufBindTexture(cmd, DkStage_Fragment, 0, dkMakeTextureHandle(ranura, output_sampler));
   dkCmdBufBindTexture(cmd, DkStage_Fragment, 1, dkMakeTextureHandle(ranura_tabla, 0));
   dkCmdBufDraw(cmd, DkPrimitive_Triangles, 3, 1, 0, 0);
+  }
   MarcarGpu(kGpuOtros);
   ufc3::gpu::overlay::Draw(nucleo_,cmd);
   OlvidarEstado();
@@ -3208,7 +3211,7 @@ bool RenderDk::Presentar(rex::ui::Presenter* presentador, const TexturaSwap& swa
       std::fprintf(stderr, "%s\n", linea.c_str());
     }
     std::fflush(stderr);
-    const auto trace_path=rex::filesystem::GetExecutableFolder()/"capturas-0.136"/
+    const auto trace_path=rex::filesystem::GetExecutableFolder()/"capturas-0.137"/
       fmt::format("draws_c{}.txt",volcando_captura_);
     if(FILE* trace=std::fopen(trace_path.string().c_str(),"wb")) {
       bool okay=true;
@@ -3225,7 +3228,7 @@ bool RenderDk::Presentar(rex::ui::Presenter* presentador, const TexturaSwap& swa
   }
   if (const unsigned capture = ufc3::gpu::capture::Poll()) {
     std::error_code error;
-    std::filesystem::create_directories(rex::filesystem::GetExecutableFolder() / "capturas-0.136", error);
+    std::filesystem::create_directories(rex::filesystem::GetExecutableFolder() / "capturas-0.137", error);
     if (!error) {
       g_volcar_dibujos_captura.store(int32_t(capture), std::memory_order_relaxed);
       REXLOG_INFO("[render-capture] queued single frame {}/4; intermediate pixels in capturas",capture);
@@ -3926,7 +3929,7 @@ void RenderDk::PerfilAlCambiarDeFotograma() {
 }
 
 void RenderDk::InformeDelPerfil() {
-  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0136.txt","ab");
+  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0137.txt","ab");
   auto detail_log=[&](auto format,auto&&...args){
     const auto line=fmt::format(fmt::runtime(format),std::forward<decltype(args)>(args)...);
     REXLOG_INFO("{}",line);

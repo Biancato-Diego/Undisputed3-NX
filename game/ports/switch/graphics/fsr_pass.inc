@@ -2,6 +2,9 @@
 const bool fsr_upscale=ufc3::gpu::overlay::fsr.load()&&ancho<ancho_salida&&alto<alto_salida;
 fsr_input_w_=ancho;fsr_input_h_=alto;fsr_output_w_=ancho_salida;fsr_output_h_=alto_salida;fsr_active_=false;
 const int fsr_diagnostic=ufc3::gpu::overlay::fsr_diagnostic.load();
+// EASU without sharpening can write straight to the output when no final
+// grading is required. Preserve the prepass's AA/gamma and the full RCAS path.
+const bool fsr_direct_output=fsr_diagnostic==3&&!graduacion_;
 fsr_mode_=uint32_t(fsr_diagnostic);
 if(fsr_upscale&&fsr_diagnostic!=1){
  if(!fsr_attempted_){
@@ -20,7 +23,7 @@ if(fsr_upscale&&fsr_diagnostic!=1){
  if(fsr_loaded_&&constants&&pre&&final&&
     ensure(fsr_input_image_,ancho,alto,"FSR antialiased input")&&
     fsr_input_image_.ancho==ancho&&fsr_input_image_.alto==alto&&
-    (fsr_diagnostic==2||ensure(fsr_easu_image_,ancho_salida,alto_salida,"FSR EASU"))){
+    (fsr_diagnostic==2||fsr_direct_output||ensure(fsr_easu_image_,ancho_salida,alto_salida,"FSR EASU"))){
   fsr_active_=true;
   auto viewport=[&](unsigned w,unsigned h){
    const DkViewport v={0,0,float(w),float(h),0,1};const DkScissor s={0,0,w,h};
@@ -46,22 +49,25 @@ if(fsr_upscale&&fsr_diagnostic!=1){
    const float values[8]={float(iw),float(ih),float(ancho_salida),float(alto_salida),float(iw),float(ih),0.5f,0};
    std::memcpy(constants.cpu+offset,values,sizeof(values));
    dkCmdBufBarrier(cmd,DkBarrier_Fragments,DkInvalidateFlags_Image);
-   const auto target_view=VistaCompleta(target.imagen);dkCmdBufBindRenderTarget(cmd,&target_view,nullptr);
+   const auto target_view=fsr_direct_output?vista:VistaCompleta(target.imagen);dkCmdBufBindRenderTarget(cmd,&target_view,nullptr);
    viewport(ancho_salida,alto_salida);
    const DkShader* stages[]={&vs_salida_,&shader};dkCmdBufBindShaders(cmd,DkStageFlag_GraphicsMask,stages,2);
    dkCmdBufBindUniformBuffer(cmd,DkStage_Fragment,0,constants.gpu+offset,sizeof(values));
    dkCmdBufBindTexture(cmd,DkStage_Fragment,0,dkMakeTextureHandle(input_slot,0));
    dkCmdBufDraw(cmd,DkPrimitive_Triangles,3,1,0,0);
-   input_slot=VistaDe(target,0x688,0x688);
+   if(!fsr_direct_output)input_slot=VistaDe(target,0x688,0x688);
   };
   if(fsr_diagnostic!=2){
    MarcarGpu(kGpuFsrEasu);
    pass(fsr_easu_shader_,fsr_easu_image_,DK_UNIFORM_BUF_ALIGNMENT,ancho,alto);
+   output_complete=fsr_direct_output;
    // RCAS is applied by the final output shader; no intermediate720p copy.
   }
   MarcarGpu(kGpuFsrOutput);
-  dkCmdBufBarrier(cmd,DkBarrier_Fragments,DkInvalidateFlags_Image);
-  dkCmdBufBindRenderTarget(cmd,&vista,nullptr);viewport(ancho_salida,alto_salida);
+  if(!output_complete){
+   dkCmdBufBarrier(cmd,DkBarrier_Fragments,DkInvalidateFlags_Image);
+   dkCmdBufBindRenderTarget(cmd,&vista,nullptr);viewport(ancho_salida,alto_salida);
+  }
   ranura=input_slot;fs=final;
   const float output_inverse[4]={1.f/ancho_salida,1.f/alto_salida,fsr_diagnostic==2?1.f/ancho:1.f/ancho_salida,fsr_diagnostic==2?1.f/alto:1.f/alto_salida};
   std::memcpy(ubo.cpu+48,output_inverse,sizeof(output_inverse));

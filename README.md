@@ -8,7 +8,7 @@ Fighter selection and rendered fights are working. Performance, audiovisual corr
 
 ## Download and install
 
-**Already have the port installed?** Download the [0.136 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.136.0/Undisputed3-NX-0.136-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.136-update.zip`.
+**Already have the port installed?** Download the [0.137 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.137.0/Undisputed3-NX-0.137-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.137-update.zip`.
 
 Fully close the game, extract the ZIP, and merge its `switch` folder into the root of your SD card. Replace only `switch/ufc3/ufc3-runtime.nro`; keep your existing game data, shader libraries, saves, settings, and forwarder.
 
@@ -43,11 +43,12 @@ CMake and TOML configure builds and recompilation; JSON records dependency and p
 
 ## Performance and test conditions
 
-The latest reported combat results were approximately **35–41 FPS** on the development builds preceding this snapshot. The tester used both native 720p and 540p with FSR 1; these observations are not a controlled, matched comparison of the two resolutions.
+Earlier reported combat results were approximately **35–41 FPS**. The newest 0.136 console log includes a **46.4 FPS ten-second interval**; it is not a whole-fight average. The tester used both native 720p and 540p with FSR 1; these observations are not a controlled, matched comparison of the two resolutions.
 
 | Test context | CPU | GPU | Memory | Result / purpose |
 | --- | ---: | ---: | ---: | --- |
-| Latest higher-clock console test | 2300 MHz | 960 MHz | 1900 MHz | Approximately 35–41 FPS reported during combat |
+| Newest 0.136 observed interval | Approximately 2248 MHz | 960 MHz | 1900 MHz | 46.4 FPS over ten seconds; GPU 19.94 ms/frame |
+| Earlier higher-clock console test | 2300 MHz | 960 MHz | 1900 MHz | Approximately 35–41 FPS reported during combat |
 | Earlier handheld development profile | 1785 MHz | 768 MHz | 1600 MHz | Used in earlier sessions; no directly comparable FPS benchmark claimed here |
 | Requested performance target | 1785 MHz | 960 MHz | 1900 MHz | At least 50 FPS; not yet verified |
 
@@ -57,7 +58,17 @@ Recent heavy-scene samples put native GPU work around **21–23 ms**, with sampl
 
 Earlier handheld sessions reported roughly **8–10 W** under different clocks and conditions. A 5 W gameplay target has not been demonstrated. Lower resolution alone has not delivered the required performance improvement.
 
-## What changed in snapshot 0.136
+## What changed in snapshot 0.137
+
+- EASU skips redundant outer gathers and filter arithmetic when its four central RGB samples are identical. AMD's final deringing clamp already fixes that output color; nonconstant footprints retain full EASU. Differential PC GPU tests include contrasting outer taps.
+- **FSR diagnostic → EASU** (without RCAS sharpening) can write directly to the output when final grading is disabled. This uses two passes instead of three and avoids an intermediate 720p image. **EASU+RCAS** keeps the full sharpening path. AA and gamma remain before upscaling.
+- **3D Textures → Minimum** allows minimum mip 3, bounded by the mip levels actually supplied by the game. Eligible 3D color materials only; UI and images without the required mips preserve their original sampling.
+
+The newest 0.136 test included a **46.4 FPS** ten-second interval with **19.94 ms of GPU work per frame**, at approximately **2248 / 960 / 1900 MHz** CPU/GPU/memory shown by the screenshot overlay. This is an observed interval, not a whole-fight average. Sampled FSR stage medians were approximately **0.605 / 2.427 / 0.668 ms** for preparation/EASU/output; those stages are already included in total GPU time and must not be added again.
+
+**0.137 console performance is unmeasured.** The mat object, green/dark ring-card character materials, submission UI scaling, and presentation/background issues remain open. Ordinary Switch screenshots do not identify the affected draw or shader. [Details and comparison procedure](docs/PERFORMANCE-0.137.md).
+
+## Previous material work: snapshot 0.136
 
 This snapshot targets GPU material cost: 34 shaders with a uniform alpha-test operand can use an equivalent specialization when the comparison passes for the whole material. Depth/stencil state is preserved. Per-pixel transparency, failing tests, unknown shaders, and exceptional values retain the existing path.
 

@@ -26,7 +26,7 @@ stage = 'title-module' if args.title_module else 'guest-threads' if args.guest_t
 title_expected = 'UFC3 - Title Module' if args.title_module else 'UFC3 - Guest Threads' if args.guest_threads else 'UFC3 - Kernel Core'
 if args.kernel_imports: version, stage, title_expected = '0.9.0', 'kernel-imports', 'UFC3 - Kernel Imports'
 if args.file_imports: version, stage, title_expected = '0.10.0', 'file-imports', 'UFC3 - File Imports'
-if args.startup_probe: version, stage, title_expected = '0.136.0', 'startup-probe', 'UFC3 - Startup 0.136'
+if args.startup_probe: version, stage, title_expected = '0.137.0', 'startup-probe', 'UFC3 - Startup 0.137'
 dk = Path('C:/devkitPro')
 env = os.environ.copy()
 env['DEVKITPRO'] = dk.as_posix()
@@ -253,7 +253,7 @@ if args.startup_probe:
                   missing_export_to_error_code_checked=True, xam_party_export_enabled=False,
                   resident_load_does_not_probe_vfs=True,
                   prior_0_15_hardware_result='21 preflight PASS lines; Party ordinal AFF unavailable; stopped at RtlNtStatusToDosError')
-    report.update(native_unhandled_fault_report='sdmc:/switch/ufc3/crash-0.136.log',
+    report.update(native_unhandled_fault_report='sdmc:/switch/ufc3/crash-0.137.log',
                   fault_report_preopened_and_roundtrip_checked=True,
                   fault_path_uses_no_stdio_or_normal_logger=True, last_selected_import_captured=True,
                   dynamic_lookup_entry_and_result_flushed=True, applet_exit_reason_logged=True,
@@ -642,7 +642,7 @@ if args.startup_probe:
                   storage_content_uses_original_sdk_manager_and_vfs=True,
                   storage_header_readback_and_commit_before_success=True,
                   storage_preflight_isolated_from_title_saves=True,
-                  storage_preflight_directory='sdmc:/switch/ufc3/content-selftest-0.136',
+                  storage_preflight_directory='sdmc:/switch/ufc3/content-selftest-0.137',
                   storage_real_create_enumerate_write_flush_close_reopen_delete_preflight=True,
                   native_file_flush_uses_open_handle_registry_and_fs_commit=True,
                   nt_write_explicit_offset_updates_file_position=True,nt_file_eof_resize_supported=True,
@@ -805,7 +805,7 @@ if args.startup_probe:
                   particle_computed_index_shader=528,vertex_texture_stage_bound=True,
                   vertex_texture_shared_block_separate=True,vertex_texture_host_cases=192256,
                   precompiled_native_instance_vertex_shaders=[201,508,528],precompiled_instance_lookup_host_cases=3,
-                  capture_directory='sdmc:/switch/ufc3/capturas-0.136',current_glitches_hardware_verified=False)
+                  capture_directory='sdmc:/switch/ufc3/capturas-0.137',current_glitches_hardware_verified=False)
 
 if args.startup_probe:
     report.update(fight_dispatch_adapter=0x8258A2F0, fight_dispatch_vtable_offset=36,cpu_fight_recovered_adapter=0x8258A2A0,cpu_fight_recovered_slot=32,cpu_fight_crash_hardware_verified=False)

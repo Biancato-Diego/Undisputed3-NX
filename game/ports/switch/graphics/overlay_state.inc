@@ -54,7 +54,7 @@ struct Input {
     else if(row==1){crowd.store(!crowd.load());profile.store(3);}
     else if(row==2){int mode=edge_aa.load()?2:fxaa.load()?1:0;mode=(mode+((down&kLeft)?2:1))%3;edge_aa.store(mode==2);fxaa.store(mode==1);profile.store(3);}
     else if(row==3){int mode=fsr.load()?2:bilinear.load()?1:0;mode=(mode+((down&kLeft)?2:1))%3;fsr.store(mode==2);bilinear.store(mode!=0);profile.store(3);}
-    else if(row==4){texture_quality.store((texture_quality.load()+((down&kLeft)?2:1))%3);profile.store(3);}
+    else if(row==4){texture_quality.store((texture_quality.load()+((down&kLeft)?3:1))%4);profile.store(3);}
     else if(row==5){video::Toggle();}
     else if(row==6){queued_frames.store(queued_frames.load()==1?2:1);profile.store(3);}
     else if(row==7){ufc3::language::Choose(ufc3::language::requested.load()==9?1:9);}

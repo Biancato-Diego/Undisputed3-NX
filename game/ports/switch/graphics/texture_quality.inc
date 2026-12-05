@@ -2,10 +2,10 @@
 #include <cstdint>
 #include <cstring>
 namespace ufc3::gpu::texture_quality {
-// Quality0 is original. Quality1/2 clamp the minimum mip to1/2, using only
+// Quality0 is original. Quality1/2/3 clamp the minimum mip to1/2/3, using only
 // mip levels actually supplied by the game. Never mutate a guest descriptor.
 inline bool Select(const uint32_t* original,uint32_t quality,uint32_t* result){
- if((original[0]&1u)||!quality||quality>2)return false;
+ if((original[0]&1u)||!quality||quality>3)return false;
  const uint32_t format=original[1]&63;
  if(format!=18&&format!=19&&format!=20)return false; // BC1/2/3 color only
  if(((original[5]>>9)&3)!=1||!((original[5]>>12)&0x1FFFFu))return false;

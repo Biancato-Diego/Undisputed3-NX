@@ -36,4 +36,4 @@ for row in report['materials']:
 checks_count=len(checks)
 assert checks_count==36
 result=dict(result='PASS',cases=checks,fixtures=fixtures,actual_hot_skin_programs=3,shader527_excluded=True,original_failing_discard_preserved=True,executed_on_pc_gpu=True,switch_performance_measured=False,sources={str(Path(row['source'])):row['source_sha256'] for row in report['materials'] if row['index']in [105,334,382]})
-(ROOT/'reports/uniform-alpha-gpu-0.136.json').write_text(json.dumps(result,indent=2));print(json.dumps(dict(result='PASS',pixel_comparisons=checks_count,hot_shaders=3,switch_performance_measured=False)))
+(ROOT/'reports/uniform-alpha-gpu-0.137.json').write_text(json.dumps(result,indent=2));print(json.dumps(dict(result='PASS',pixel_comparisons=checks_count,hot_shaders=3,switch_performance_measured=False)))

@@ -137,7 +137,7 @@ for kind in ['flat','diagonal','gradient']:
  cases.append({'specialized_540p_matches_general_easu':kind,'result':'PASS'})
  inp=tex(1280,720,list(pixels));_,pixels=run('rcas',inp,1280,720,1280,720,1280,720)
  _,fused=run('rcas_final',inp,1280,720,1280,720,1280,720)
- assert max(abs(a-b) for a,b in zip(pixels,fused))<.0001
+ assert max(abs(a-b) for a,b in zip(pixels,fused))<.0001,(kind,max(abs(a-b) for a,b in zip(pixels,fused)))
  inp=tex(1280,720,list(pixels));_,pixels=run('native',inp,1280,720,1280,720,1280,720)
  assert all(math.isfinite(v) and -.003<=v<=1.003 for v in pixels)
  if kind=='flat':assert max(abs(pixels[i]-[.2,.4,.6,1][i%4]) for i in range(len(pixels)))<.003
@@ -155,6 +155,21 @@ for kind in ['flat','diagonal','gradient']:
  _,new=run('rcas_final',inp,128,72,128,72,128,72)
  assert max(abs(a-b) for a,b in zip(old,new))<.0001
  cases.append({'fused_rcas_equals_official_separate':kind,'result':'PASS'})
+# Differential cases include flat 2x2 interiors with unrelated outer taps.
+# The shortcut must preserve AMD's deringing bound, not just a uniform image.
+for seed in range(6):
+ values=[]
+ for y in range(54):
+  for x in range(96):
+   cell=((x//3)*17+(y//3)*29+seed*43)%256
+   rgb=[cell/255,((cell*7+seed)%256)/255,((cell*13+17)%256)/255]
+   values+=rgb+[1]
+ inp=tex(96,54,values)
+ _,reference=run('easu_baseline',inp,96,54,96,54,128,72)
+ _,optimized=run('easu',inp,96,54,96,54,128,72)
+ difference=max(abs(a-b) for a,b in zip(reference,optimized))
+ assert difference<.004,(seed,difference)
+ cases.append({'exact_constant_footprint_equivalent':seed,'max_error':difference})
 # A nonlinear palette catches accidental double gamma around the FSR passes.
 values=[.25,.25,.25,1]*(960*540)
 inp=tex(960,540,values);_,pixels=run('gamma_fxaa',inp,960,540,960,540,960,540)

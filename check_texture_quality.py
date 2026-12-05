@@ -8,14 +8,14 @@ cpp='''#include <cstdio>
 using ufc3::gpu::texture_quality::Select;
 void check(bool b){if(!b)std::abort();}
 int main(){unsigned cases=0;
- for(unsigned fmt=0;fmt<64;++fmt)for(unsigned quality=0;quality<4;++quality)
+ for(unsigned fmt=0;fmt<64;++fmt)for(unsigned quality=0;quality<5;++quality)
  for(unsigned lo=0;lo<4;++lo)for(unsigned hi=0;hi<6;++hi)
  for(unsigned filter=0;filter<4;++filter)for(unsigned dim=0;dim<4;++dim)
  for(unsigned size: {63u,127u,511u})for(unsigned mipaddress: {0u,0x1234u}){
   unsigned f[6]={0xabcdef00u,0xabc00000u|fmt,size|(size<<13),filter<<23,0xa0000003u|(lo<<2)|(hi<<6),(mipaddress<<12)|(dim<<9)};
   unsigned before[6];std::memcpy(before,f,sizeof(f));unsigned out[6]={};bool changed=Select(f,quality,out);
   check(std::memcmp(before,f,sizeof(f))==0);
-  if(!quality||quality>2||fmt<18||fmt>20||hi<=lo||filter==2||dim!=1||!mipaddress||size<127)check(!changed);
+  if(!quality||quality>3||fmt<18||fmt>20||hi<=lo||filter==2||dim!=1||!mipaddress||size<127)check(!changed);
   if(changed){
    check(((out[4]>>2)&15)>lo&&((out[4]>>2)&15)<=hi);
    check(((out[4]>>2)&15)==(quality<hi?quality:hi));
@@ -50,10 +50,10 @@ for level,color in enumerate(colors):
  teximage(0xde1,level,0x8814,size,size,0,0x1908,0x1406,data)
 texparam(0xde1,0x2801,0x2703);texparam(0xde1,0x813D,3)
 paramf=api('glTexParameterf',None,U,U,F)
-for level in [0,1,2]:
+for level in [0,1,2,3]:
  paramf(0xde1,0x813A,float(level));draw(4,0,3);pixel=(F*4)();read(0,0,1,1,0x1908,0x1406,pixel)
  assert error()==0 and max(abs(a-b) for a,b in zip(pixel,colors[level]))<.001,(level,list(pixel))
 gpu=(root/'game/ports/switch/graphics/dibujos.cpp').read_text()
-assert '(control_profundidad&2u)?' in gpu and 'texturas_previas_.ps=nullptr' in gpu
-r=dict(result='PASS',descriptor_cases=cases,pc_gpu_mip_cases=3,original_descriptor_preserved=True,mip_residency_bounds_preserved=True,only_depth_tested_bc123=True,ui_depth_and_vertex_sampling_unchanged=True,texture_memory_allocation_unchanged=True,switch_fps_measured=False)
+assert '(control_profundidad&2u)?' in gpu and 'texture_bindings_.Clear()' in gpu
+r=dict(result='PASS',descriptor_cases=cases,pc_gpu_mip_cases=4,original_descriptor_preserved=True,mip_residency_bounds_preserved=True,only_depth_tested_bc123=True,ui_depth_and_vertex_sampling_unchanged=True,texture_memory_allocation_unchanged=True,switch_fps_measured=False)
 (root/'reports/texture-quality-host-0.93.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))

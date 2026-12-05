@@ -77,22 +77,23 @@ class RenderDk{
 main=r"""
 int main(){
  unsigned cases=0;
- for(unsigned low=0;low<2;++low)for(unsigned fsr=0;fsr<2;++fsr)for(unsigned aa=0;aa<2;++aa)for(unsigned fault=0;fault<6;++fault)for(unsigned diagnostic=0;diagnostic<4;++diagnostic){
+ for(unsigned grading=0;grading<2;++grading)for(unsigned low=0;low<2;++low)for(unsigned fsr=0;fsr<2;++fsr)for(unsigned aa=0;aa<2;++aa)for(unsigned fault=0;fault<6;++fault)for(unsigned diagnostic=0;diagnostic<4;++diagnostic){
   state={};ufc3::gpu::overlay::fsr_diagnostic=diagnostic;ufc3::gpu::overlay::fsr=bool(fsr);ufc3::gpu::overlay::fxaa=bool(aa);
-  RenderDk r;DkImage output{2};ImagenDk source{true,low?1024u:1280u,low?1024u:720u,{1}};
+  RenderDk r;r.graduacion_=bool(grading);DkImage output{2};ImagenDk source{true,low?1024u:1280u,low?1024u:720u,{1}};
   if(fault<=3)r.create_fail=fault;if(fault==4)r.nucleo_.fail=2;if(fault==5)r.nucleo_.shaders=false;
   check(r.PintarSalida(output,1280,720,source,low?960:1280,low?540:720));
-  const bool active=low&&fsr&&(fault==0||fault==3||(diagnostic==2&&fault==2))&&diagnostic!=1;
+  const bool active=low&&fsr&&(fault==0||fault==3||((diagnostic==2||(diagnostic==3&&!grading))&&fault==2))&&diagnostic!=1;
   check(r.fsr_active_==active&&r.fsr_input_w_==(low?960u:1280u)&&r.fsr_input_h_==(low?540u:720u)&&r.fsr_output_w_==1280&&r.fsr_output_h_==720&&r.fsr_mode_==diagnostic);
-  check(state.draws.size()==(active?(diagnostic==2?2:3):1));
+  check(state.draws.size()==(active?(diagnostic==2||(diagnostic==3&&!grading)?2:3):1));
   if(active){
+   const bool direct=diagnostic==3&&!grading;
    auto& p=state.draws[0];check(p.shader==(aa?105:101)&&p.target==11&&p.source==1&&p.w==960&&p.h==540);
    if(diagnostic!=2){
-    const auto& e=state.draws[1];check(e.shader==201&&e.target==12&&e.source==11&&e.w==1280&&e.h==720);
+    const auto& e=state.draws[1];check(e.shader==201&&e.target==(diagnostic==3&&!grading?2u:12u)&&e.source==11&&e.w==1280&&e.h==720);
     float ev[8];std::memcpy(ev,e.ubo.data(),32);check(ev[0]==960&&ev[1]==540&&ev[4]==960&&ev[5]==540);
 
    }
-   const auto& f=state.draws.back();check(f.shader==(diagnostic==2?108:diagnostic==3?109:125)&&f.target==2&&f.source==(diagnostic==2?11:12)&&f.w==1280&&f.h==720);
+   const auto& f=state.draws.back();check(f.shader==(direct?201:(diagnostic==2?108:diagnostic==3?109:125)+(grading?2:0))&&f.target==2&&f.source==(direct||diagnostic==2?11:12)&&f.w==1280&&f.h==720);
   }else{const auto& f=state.draws.back();check(f.target==2&&f.source==1&&f.w==1280&&f.h==720);}
   ++cases;
  }
@@ -105,6 +106,6 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 p=subprocess.run([str(w/'test.exe')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 report=dict(result='PASS',cases=int(p.stdout),entire_production_output_function_executed=True,deko_device_boundary_modeled=True,
- aa_optional=True,rcas_fused_final=True,full_fsr_passes=3, aa_before_easu=True,gamma_applied_once=True,native_bypass=True,allocation_and_shader_failures_fall_back=True,
+ aa_optional=True,rcas_fused_final=True,full_fsr_passes=3,easu_only_direct_passes=2,grading_preserved=True, aa_before_easu=True,gamma_applied_once=True,native_bypass=True,allocation_and_shader_failures_fall_back=True,
  source_sha256=hashlib.sha256(body.encode()).hexdigest(),hardware_fps_verified=False)
-(root/'reports/fsr-pipeline-host-0.136.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+(root/'reports/fsr-pipeline-host-0.137.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

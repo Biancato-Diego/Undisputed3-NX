@@ -27,5 +27,5 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 (w/'build.cmd').write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(args)+'\n')
 p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 out=subprocess.check_output([str(w/'test.exe')],cwd=w,text=True).strip();assert out.startswith('PASS'),out
-proof=dict(result='PASS',version='0.136.0',output=out,manual_capture_ids_reserved=True,texture_and_active_vertex_bytes_preserved=True,green_skin_fixed=False,source_sha256=hashlib.sha256((r/'game/ports/switch/graphics/npc_inputs.inc').read_bytes()).hexdigest())
-(r/'reports/npc-inputs-host-0.136.json').write_text(json.dumps(proof,indent=2));print(out)
+proof=dict(result='PASS',version='0.137.0',output=out,manual_capture_ids_reserved=True,texture_and_active_vertex_bytes_preserved=True,green_skin_fixed=False,source_sha256=hashlib.sha256((r/'game/ports/switch/graphics/npc_inputs.inc').read_bytes()).hexdigest())
+(r/'reports/npc-inputs-host-0.137.json').write_text(json.dumps(proof,indent=2));print(out)

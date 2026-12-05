@@ -106,7 +106,7 @@ void FormatBlockedImport(Text& text, const BlockedImport& entry) {
     text.hex("blocked_guest_r13=", call.r13);
 }
 void FormatHeader(Text& text, const char* event) {
-    text.append("UFC3 native runtime 0.136.0 - "); text.append(event); text.append("\n");
+    text.append("UFC3 native runtime 0.137.0 - "); text.append(event); text.append("\n");
     text.append(title_phase.load(std::memory_order_relaxed) ? "phase=original_title\n" : "phase=preflight\n");
 }
 void FormatAssertionDetails(Text& text, const char* file, int line,
@@ -254,7 +254,7 @@ bool InitializeNativeFaultReport() {
     if (!module_base || (module_base & 4095)) return false;
     auto* fs = fsdevGetDeviceFileSystem("sdmc");
     if (!fs || fault_file_ready) return false;
-    constexpr const char* path = "/switch/ufc3/crash-0.136.log";
+    constexpr const char* path = "/switch/ufc3/crash-0.137.log";
     // Existing reports are reset only after opening succeeds and the writer is
     // exercised. The normal runtime.log retains its prior sessions.
     fsFsCreateFile(fs, path, sizeof(fault_text), 0);

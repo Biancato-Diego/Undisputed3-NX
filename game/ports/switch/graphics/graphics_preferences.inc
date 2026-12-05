@@ -9,7 +9,7 @@ using Values=std::array<uint32_t,13>;
 inline const char* paths[2]={"sdmc:/switch/ufc3/graphics_settings.cfg","sdmc:/switch/ufc3/graphics_settings.backup.cfg"};
 struct Record {Values values{};uint64_t sequence=0;};
 inline bool Valid(const Values& v){
- const uint32_t max[]={3,1,1,1,1,1,2,2,1,1,1,3,1};
+ const uint32_t max[]={3,1,1,1,1,1,3,2,1,1,1,3,1};
  for(unsigned i=0;i<v.size();++i)if(v[i]>max[i])return false;
  return v[7]>=1;
 }

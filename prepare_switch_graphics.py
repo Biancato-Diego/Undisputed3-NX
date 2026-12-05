@@ -54,7 +54,7 @@ put('dibujos.cpp',pipeline_draws((OUT/'dibujos.cpp').read_text()))
 destinos=(SDK/'src/x360/deko/destinos.cpp').read_text(encoding='utf-8')
 destinos=rewrite(destinos,'constexpr uint32_t kBytesLecturaRanura = 256u << 10;',
                  'constexpr uint32_t kBytesLecturaRanura = 4u << 20; // UFC3 cube/character readback burst')
-put('destinos.cpp',cpu_destinos(fsr_destinos(overlay_destinos(patch_render_performance(patch_resolve_clears(material.destinos(patch_destinos(destinos)))).replace('"capturas"','"capturas-0.136"')))))
+put('destinos.cpp',cpu_destinos(fsr_destinos(overlay_destinos(patch_render_performance(patch_resolve_clears(material.destinos(patch_destinos(destinos)))).replace('"capturas"','"capturas-0.137"')))))
 put('texturas.cpp',patch_fetch_policy(material.texturas(patch_texturas((SDK/'src/x360/deko/texturas.cpp').read_text(encoding='utf-8')))))
 
 put('destinos.cpp',pipeline_destinos((OUT/'destinos.cpp').read_text()))
@@ -484,3 +484,6 @@ import prepare_uniform_alpha
 put("include/rex/x360/deko/render.h",prepare_uniform_alpha.header((OUT/"include/rex/x360/deko/render.h").read_text()))
 put("dibujos.cpp",prepare_uniform_alpha.draws((OUT/"dibujos.cpp").read_text()))
 put("destinos.cpp",prepare_uniform_alpha.destinos((OUT/"destinos.cpp").read_text()))
+
+import prepare_fsr_direct
+put("destinos.cpp",prepare_fsr_direct.destinos((OUT/"destinos.cpp").read_text()))

@@ -21,7 +21,7 @@ int main(){using namespace ufc3::gpu;preferences::paths[0]="primary.cfg";prefere
  preferences::Values loaded{};Check(preferences::Load(loaded)&&loaded==previous);
  // Invalid values cannot replace the verified older record.
  for(unsigned i=0;i<13;++i){auto invalid=last;invalid[i]=99;Check(!preferences::Save(invalid));Check(preferences::Load(loaded)&&loaded==previous);}
- auto valid=defaults;valid[6]=2;valid[7]=2;Check(preferences::Save(valid));Check(overlay::LoadSettings()&&overlay::Settings()==valid);
+ auto valid=defaults;valid[6]=3;valid[7]=2;Check(preferences::Save(valid));Check(overlay::LoadSettings()&&overlay::Settings()==valid);
  // Normal controller polling performs no writes. Closing the menu persists.
  overlay::visible=false;overlay::Input input;
  Check(preferences::Read(0,a)||preferences::Read(1,a));
@@ -40,5 +40,5 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 (w/'build.cmd').write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(args)+'\n')
 p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 out=subprocess.check_output([str(w/'test.exe')],cwd=w,text=True).strip();assert out.startswith('PASS'),out
-proof=dict(result='PASS',version='0.136.0',roundtrips=100,output=out,truncated_latest_falls_back=True,invalid_values_rejected=True,menu_close_persists=True,unchanged_settings_do_not_rewrite=True,normal_polling_does_not_save=True,sources={p:hashlib.sha256((r/p).read_bytes()).hexdigest()for p in ('game/ports/switch/graphics/graphics_preferences.inc','game/ports/switch/graphics/overlay_state.inc','game/ports/switch/title_input_switch.cpp')})
-(r/'reports/graphics-preferences-host-0.136.json').write_text(json.dumps(proof,indent=2));print(out)
+proof=dict(result='PASS',version='0.137.0',roundtrips=100,output=out,truncated_latest_falls_back=True,invalid_values_rejected=True,menu_close_persists=True,unchanged_settings_do_not_rewrite=True,normal_polling_does_not_save=True,sources={p:hashlib.sha256((r/p).read_bytes()).hexdigest()for p in ('game/ports/switch/graphics/graphics_preferences.inc','game/ports/switch/graphics/overlay_state.inc','game/ports/switch/title_input_switch.cpp')})
+(r/'reports/graphics-preferences-host-0.137.json').write_text(json.dumps(proof,indent=2));print(out)
