@@ -1,0 +1,41 @@
+// Exercise the SDK implementation through the same guarded PPC imports as the title.
+bool VerifyDuplicateImports(PPCContext& ctx,uint8_t* base,unsigned worker) {
+    auto* memory=rex::Runtime::instance()->memory();const PPCContext saved=ctx;
+    auto* objects=rex::Runtime::instance()->kernel_state()->object_table();
+    const uint32_t scratch=memory->SystemHeapAlloc(128);if(!scratch)Stop("duplicate scratch");
+    memory->Fill(scratch,128,0xA5);unsigned checks=0;
+    auto word=[&](uint32_t off){return memory->TranslateVirtual<rex::be<uint32_t>*>(scratch+off);};
+    auto quad=[&](uint32_t off){return memory->TranslateVirtual<rex::be<uint64_t>*>(scratch+off);};
+    auto call=[&](const char* name){InvokeTitleImport(name,ctx,base);if(ctx.r1.u64!=saved.r1.u64||ctx.r13.u64!=saved.r13.u64||std::memcmp(&ctx.r14,&saved.r14,18*sizeof(ctx.r14)))Stop("duplicate callee-saved PPC state");return ctx.r3.u32;};
+    auto check=[&](bool good,const char* message){++checks;if(!good)Stop(message);};
+    auto duplicate=[&](uint32_t handle,uint32_t options=0){ctx.r3.u32=handle;ctx.r4.u32=scratch+20;ctx.r5.u32=options;check(call("NtDuplicateObject")==0,"duplicate status");return uint32_t(*word(20));};
+    auto close=[&](uint32_t handle){ctx.r3.u32=handle;check(call("NtClose")==0,"duplicate close");};
+    auto wait=[&](uint32_t handle,int64_t timeout=0){*quad(32)=uint64_t(timeout);ctx.r3.u32=handle;ctx.r4.u32=0;ctx.r5.u32=0;ctx.r6.u32=scratch+32;return call("NtWaitForSingleObjectEx");};
+    auto same=[&](uint32_t a,uint32_t b){auto first=objects->LookupObject<rex::system::XObject>(a);auto second=objects->LookupObject<rex::system::XObject>(b);return first&&second&&a!=b&&first.get()==second.get();};
+    ctx.r3.u32=scratch+16;ctx.r4.u32=0;ctx.r5.u32=1;ctx.r6.u32=0;
+    check(call("NtCreateEvent")==0,"duplicate event fixture");const uint32_t event=*word(16);
+    const uint32_t event_copy=duplicate(event);check(same(event,event_copy),"duplicate distinct handles same event");
+    ctx.r3.u32=event;ctx.r4.u32=0;check(call("NtSetEvent")==0,"duplicate signal source event");
+    check(wait(event_copy)==0&&wait(event)==X_STATUS_TIMEOUT,"duplicate shares automatic event signal");
+    close(event);check(wait(event)==X_STATUS_INVALID_HANDLE,"duplicate source closed");
+    ctx.r3.u32=event_copy;ctx.r4.u32=0;check(call("NtSetEvent")==0&&wait(event_copy)==0,"duplicate survives source close");close(event_copy);
+    ctx.r3.u32=scratch+16;ctx.r4.u32=0;ctx.r5.u32=1;
+    check(call("NtCreateTimer")==0,"duplicate timer fixture");const uint32_t timer=*word(16);
+    const uint32_t timer_copy=duplicate(timer);check(same(timer,timer_copy),"duplicate distinct handles same timer");
+    *quad(40)=uint64_t(-200000);ctx.r3.u32=timer;ctx.r4.u32=scratch+40;ctx.r5.u32=0;ctx.r6.u32=1;ctx.r7.u32=0;ctx.r8.u32=0;ctx.r9.u32=0;ctx.r10.u32=0;
+    check(call("NtSetTimerEx")==0,"duplicate arm original timer");close(timer);
+    check(wait(timer_copy,-50000000)==0&&wait(timer_copy)==X_STATUS_TIMEOUT,"duplicate pending timer survives source close and resets");
+    const uint32_t moved_timer=duplicate(timer_copy,1);
+    check(wait(timer_copy)==X_STATUS_INVALID_HANDLE&&bool(objects->LookupObject<rex::system::XObject>(moved_timer)),"duplicate close-source transfers lifetime");
+    ctx.r3.u32=moved_timer;ctx.r4.u32=0;check(call("NtCancelTimer")==0,"duplicate cancel through moved timer");close(moved_timer);
+    const uint32_t current=XThread::GetCurrentThreadHandle();
+    const uint32_t thread_copy=duplicate(0xFFFFFFFE);
+    check(same(current,thread_copy),"duplicate current-thread pseudo handle");close(thread_copy);
+    check(bool(objects->LookupObject<rex::system::XObject>(current)),"duplicate closing thread copy preserves creator");
+    ctx.r3.u32=0xDEADBEEF;ctx.r4.u32=scratch+20;ctx.r5.u32=0;
+    check(call("NtDuplicateObject")==X_STATUS_INVALID_HANDLE,"duplicate invalid source rejected");
+    for(uint32_t off:{0u,12u,24u,28u,48u,124u})check(*word(off)==0xA5A5A5A5,"duplicate output memory canary");
+    ctx=saved;memory->SystemHeapFree(scratch);
+    REXLOG_INFO("Bound NT duplicate / distinct handles same object / shared event signal / pending timer survives source close / close-source transfer / current-thread handle / PPC canaries: PASS (worker {}, {} checks)",worker,checks);
+    return true;
+}

@@ -1,0 +1,22 @@
+"""Execute the shared DPC queue against an independent FIFO model on the PC."""
+from pathlib import Path
+import hashlib,json,subprocess
+ROOT=Path(__file__).resolve().parent
+work=ROOT/'build/dpc-host'; work.mkdir(parents=True,exist_ok=True)
+header=ROOT/'game/ports/switch/dpc_queue.inc'
+program=work/'check.cpp'
+program.write_text('#include "HEADER"\n#include <array>\n#include <atomic>\n#include <barrier>\n#include <cstdio>\n#include <deque>\n#include <map>\n#include <mutex>\n#include <thread>\n#include <tuple>\nusing namespace ufc3::nx::detail;\nauto fields(const DpcWork& w) { return std::tuple(w.address,w.owner,w.routine,w.context,w.arg1,w.arg2,w.cpu); }\nint main() {\n  DpcQueue queue;\n  std::map<uint32_t,std::deque<DpcWork>> lanes;\n  std::map<uint32_t,DpcWork> members;\n  uint32_t rng=0xD0C047;\n  auto random=[&]{rng^=rng<<13; rng^=rng>>17; rng^=rng<<5; return rng;};\n  for (unsigned step=0;step<20000;++step) {\n    uint32_t address=4*(1+random()%64),owner=1+random()%4,op=random()%3;\n    if (!op) {\n      DpcWork w{address,owner,random(),random(),random(),random(),random()%6};\n      bool expected=!members.contains(address);\n      if (queue.Insert(w)!=expected) return 1;\n      if (expected) {members[address]=w;lanes[owner].push_back(w);}\n    } else {\n      uint32_t selected=address;\n      if (op==2) selected=lanes[owner].empty()?0:lanes[owner].front().address;\n      auto found=members.find(selected);\n      uint32_t previous=0,next=0;\n      DpcWork expected{};\n      if(found!=members.end()) {\n        expected=found->second;\n        auto& lane=lanes[expected.owner];\n        auto i=std::find_if(lane.begin(),lane.end(),[&](auto& w){return w.address==selected;});\n        if(i!=lane.begin()) previous=(i-1)->address;\n        if(i+1!=lane.end()) next=(i+1)->address;\n        lane.erase(i);members.erase(found);\n      }\n      auto removed=op==2?queue.Take(owner):queue.Remove(address);\n      if (bool(removed)!=(expected.address!=0)) return 2;\n      if (removed && (fields(removed->work)!=fields(expected)||removed->previous!=previous||removed->next!=next)) return 3;\n    }\n    for (uint32_t a=4;a<=256;a+=4) if(queue.Contains(a)!=members.contains(a)) return 4;\n    for (uint32_t lane=1;lane<=4;++lane)\n      if(queue.Tail(lane)!=(lanes[lane].empty()?0:lanes[lane].back().address)) return 5;\n  }\n  // Race the same DPC across two lanes: exactly one insertion may win.\n  std::mutex mutex;\n  std::barrier start(3),finish(3);\n  std::array<bool,2> inserted{};\n  std::array<std::thread,2> threads;\n  for(unsigned i=0;i<2;++i) threads[i]=std::thread([&,i]{\n    for(unsigned round=0;round<1000;++round){\n      start.arrive_and_wait();\n      {std::lock_guard lock(mutex);inserted[i]=queue.Insert({4,i+1,8,12,round,i});}\n      finish.arrive_and_wait();\n    }\n  });\n  bool okay=true;\n  for(unsigned round=0;round<1000;++round){\n    queue=DpcQueue{};inserted={};\n    start.arrive_and_wait();finish.arrive_and_wait();\n    if(inserted[0]==inserted[1]) okay=false;\n    auto winner=queue.Take(inserted[0]?1:2);\n    if(!winner||winner->work.arg1!=round||winner->work.arg2!=(inserted[0]?0u:1u)||queue.Remove(4)) okay=false;\n  }\n  for(auto& thread:threads) thread.join();\n  if(!okay) return 6;\n  std::puts("PASS: 20000 independent FIFO model operations; 1000 two-lane duplicate races");\n}\n'.replace('HEADER',header.as_posix()),encoding='utf-8')
+clang = Path('C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe')
+vcvars = Path('C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat')
+batch = work / 'build.cmd'
+batch.write_text('@echo off\ncd /d "%~dp0"\ncall "' + str(vcvars) + '" >nul\n' +
+                 '"' + str(clang) + '" /nologo /std:c++20 /EHsc /O2 check.cpp /Fe:check.exe\n', encoding='utf-8')
+with (work / 'build.log').open('w') as log:
+    subprocess.run(['cmd.exe', '/d', '/c', str(batch)], stdout=log, stderr=subprocess.STDOUT, check=True)
+result = subprocess.run([str(work / 'check.exe')], capture_output=True, text=True, check=True)
+report={'result':'PASS','native_switch_execution':'PENDING','model_operations':20000,
+        'two_lane_duplicate_races':1000,'shared_header_sha256':hashlib.sha256(header.read_bytes()).hexdigest(),
+        'test_executable_sha256':hashlib.sha256((work/'check.exe').read_bytes()).hexdigest(),
+        'output':result.stdout.strip()}
+(ROOT/'reports/dpc-host-verification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+print(json.dumps(report,indent=2))

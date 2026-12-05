@@ -1,0 +1,10 @@
+# Actual branch targets reported unresolved by ReXGlue 0.10.0 on our XEX.
+# Seed discovery at these addresses; let the analyzer determine their extent.
+# No forced return, skipped instructions, or guessed function sizes.
+[functions]
+0x82691BC0 = {}
+0x82F451D0 = {}
+0x8232F760 = {}
+0x82314918 = {}
+# Conditional tail-call target emitted unresolved in the first successful pass.
+0x82B4E130 = {}

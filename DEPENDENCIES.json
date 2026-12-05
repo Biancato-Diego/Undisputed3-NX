@@ -1,0 +1,37 @@
+{
+  "automatic_fetch_implemented": false,
+  "dependencies": [
+    {
+      "name": "ReXGlue SDK",
+      "version": "0.10.0",
+      "repository": "https://github.com/rexglue/rexglue-sdk"
+    },
+    {
+      "name": "rexglue-sdk-nx",
+      "commit": "678f3ff20ef4229b2653410da7e8328973b2f081",
+      "repository": "https://github.com/nx-mod/rexglue-sdk-nx"
+    },
+    {
+      "name": "dantes-inferno-nx",
+      "commit": "fad1e7e0202c98425a6dc6d267d22f06b53f47f2",
+      "repository": "https://github.com/VasilkovND/dantes-inferno-nx"
+    },
+    {
+      "name": "SwitchWakerHD UAM",
+      "commit": "2d147aaaa27b1ad0f9b390eff515609af9fe24a3",
+      "repository": "https://github.com/centollOS/SwitchWakerHD",
+      "path": "runtime/third_party/uam"
+    },
+    {
+      "name": "SPIRV-Cross",
+      "commit": "f11ba9f0b21ba8fc15153d50a2a1ae31ab1cf8f7",
+      "repository": "https://github.com/KhronosGroup/SPIRV-Cross"
+    },
+    {
+      "name": "FidelityFX-FSR",
+      "commit": "a21ffb8f6c13233ba336352bdff293894c706575",
+      "repository": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+      "vendored": true
+    }
+  ]
+}
