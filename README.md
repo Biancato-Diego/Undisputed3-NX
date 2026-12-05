@@ -6,6 +6,18 @@ Fighter selection and rendered fights are working. Performance, audiovisual corr
 
 **The Git source tree is a source snapshot, not a complete game distribution.** It contains no original game files, recompiled game executables, extracted game shaders, NRO/NSP packages, console keys, saves, or captures. [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases) provide runtime updates for existing compatible installations; they do not include the original game data or the required game shader libraries. The public clean-checkout build process is not yet complete or verified.
 
+## Download and install
+
+**Already have the port installed?** Download the [0.136 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.136.0/Undisputed3-NX-0.136-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.136-update.zip`.
+
+Fully close the game, extract the ZIP, and merge its `switch` folder into the root of your SD card. Replace only `switch/ufc3/ufc3-runtime.nro`; keep your existing game data, shader libraries, saves, settings, and forwarder.
+
+**Starting from scratch?** There is currently no complete first-time installation bundle in this repository. You need the complete extracted files from your own compatible Xbox 360 game copy, the runtime, and compatible locally generated shader libraries. The NRO-only update cannot supply the missing data or libraries. The original commercial game is not included in any download here.
+
+The files shown on this repository's main page are developer sources. GitHub's **Code → Download ZIP** and automatic **Source code (zip/tar.gz)** release downloads contain sources, not a playable game package.
+
+See the [download guide](docs/DOWNLOADS.md), [installation guide](docs/INSTALLATION.md), and [language guide](docs/LANGUAGE.md).
+
 ## How the port works
 
 - **CPU:** Xbox 360 PowerPC code is statically recompiled to native ARM64 through ReXGlue. Horizon/libnx integration supplies memory, threads, timing, input, storage, and audio services.
