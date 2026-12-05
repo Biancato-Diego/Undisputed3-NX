@@ -2585,7 +2585,9 @@
     "presentation_language": "en",
     "installation_guide": "docs/INSTALLATION.md",
     "language_guide": "docs/LANGUAGE.md",
-    "console_performance_0136_verified": false
+    "console_performance_0136_verified": false,
+    "runtime_updates": "https://github.com/Biancato-Diego/Undisputed3-NX/releases",
+    "programming_languages_documented": true
   },
   "publication_files": [
     {
@@ -3130,11 +3132,11 @@
     },
     {
       "file": "docs/BUILD.md",
-      "sha256": "f201810f2debb1b460f835b3caae8f89b4703109cb1cd3ec9909d3341e9882c0"
+      "sha256": "b8b2829d55d79dd9825b5c7cdb8f437b18a922f7e983253159c78d3e4b11226a"
     },
     {
       "file": "docs/INSTALLATION.md",
-      "sha256": "cf069e1651f78bc2a1d0e8a1408ac20d22bb0360b10423b6ea7ec11162261f9d"
+      "sha256": "3a54e65e6251798104b3838c8d55bec2e28928b420de1fc4d7d46fd636b63798"
     },
     {
       "file": "docs/LANGUAGE.md",
@@ -4034,7 +4036,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "1fb43fe8b807323eb9c078b5d066907be5a006ce0fc52053211c1a7f54136c37"
+      "sha256": "099ce75c1c05e07ad44eeedd62c83815d1fb728a294cceaf0e2a3e81629c362d"
     },
     {
       "file": "regenerate.py",

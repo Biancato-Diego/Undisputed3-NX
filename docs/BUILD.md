@@ -54,4 +54,4 @@ Existing generation scripts still reference some of these local outputs. For exa
 3. Consolidate generation of all required private headers and shaders.
 4. Run a clean build and record its results without publishing private inputs.
 
-NROs containing recompiled game code, game-derived `.dslib` libraries, and game shader caches remain local. `package_runtime.py` is a historical local packaging tool; its presence is not a recommendation to upload its output to GitHub Releases. Generate a forwarder locally when needed, and never add console keys to the repository.
+Keep generated game sources, game-derived `.dslib` libraries, and game shader caches out of the Git source tree. Public runtime updates are packaged separately in Releases for existing compatible installations; they omit the original game data and game shader libraries. `package_runtime.py` is a historical local packaging tool whose complete development output is different from the public NRO-only update. Generate a forwarder locally when needed, and never add console keys to the repository.
