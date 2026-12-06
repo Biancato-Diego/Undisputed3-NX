@@ -20,13 +20,13 @@ def gpu(t):
     if(std::filesystem::exists(flag,profile_error)){
       detail=std::filesystem::remove(flag,profile_error)&&!profile_error;
       if(detail){
-        if(FILE* f=std::fopen("sdmc:/switch/ufc3/gpu_fight_0138.txt","wb")){
-          std::fputs("UFC3 GPU detail0.138; max3 original combat frames; serialized draw timestamps distort this frame; not a production FPS benchmark\\n",f);std::fclose(f);
+        if(FILE* f=std::fopen("sdmc:/switch/ufc3/gpu_fight_0139.txt","wb")){
+          std::fputs("UFC3 GPU detail0.139; max3 original combat frames; serialized draw timestamps distort this frame; not a production FPS benchmark\\n",f);std::fclose(f);
         }
       }
     }
     REXCVAR_SET(nfsmw_dk_perfil_gpu_s,detail?20:0);
-    REXLOG_INFO("[gpu-detail] enabled={} max3 frames; combat-like draws>=800;20s spacing; no replayed draws; gpu_fight_0138.txt",detail);''')
+    REXLOG_INFO("[gpu-detail] enabled={} max3 frames; combat-like draws>=800;20s spacing; no replayed draws; gpu_fight_0139.txt",detail);''')
 
 def destinos(t):
  t=once(t,'    InformeDelPerfil();\n    perfil_pendiente_ = false;',
@@ -41,7 +41,7 @@ def destinos(t):
  a=t.index('void RenderDk::InformeDelPerfil()');b=t.index('// ---- Statistics for the system',a)
  p=t[a:b]
  p=p.replace('void RenderDk::InformeDelPerfil() {', '''void RenderDk::InformeDelPerfil() {
-  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0138.txt","ab");
+  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0139.txt","ab");
   auto detail_log=[&](auto format,auto&&...args){
     const auto line=fmt::format(fmt::runtime(format),std::forward<decltype(args)>(args)...);
     REXLOG_INFO("{}",line);

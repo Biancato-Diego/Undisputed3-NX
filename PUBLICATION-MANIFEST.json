@@ -1,5 +1,5 @@
 {
-  "version": "0.138-source-snapshot",
+  "version": "0.139-source-snapshot",
   "author": "Diego Biancato",
   "game_data_included": false,
   "recompiled_game_code_included": false,
@@ -90,8 +90,8 @@
     },
     {
       "file": "build_kernel_runtime.py",
-      "source_sha256": "b8397047b3d73c5f439ee13dbac3276c6ee3472ae47abe278bbd911ec0c4aae0",
-      "sha256": "fdab4e0dfe58c5e571e4f31bc4745bd636c5a01fe773484739705c25d35c4fea",
+      "source_sha256": "e4ccead69f95c4bffd8e3bfe68e06c027e132c25c52771c38e956e9adadd1bfa",
+      "sha256": "5b64d44cbdba4f3cc64b788bee24af72aa81dba29cdf6aff1cb6c1ced1a06d74",
       "public_path_adjusted": false
     },
     {
@@ -114,8 +114,8 @@
     },
     {
       "file": "build_switch_graphics.py",
-      "source_sha256": "7e7540b305a0a3cad8147ec719bdc645f7688310a286133233899c516f360e9e",
-      "sha256": "2d792b9fee45bab8c5f2d9749f8edcfee6f280766dfb4e4799875cd7bab37957",
+      "source_sha256": "30fa8fd6e5f61d9411ba96f5b2d80390048d9a87e177a9399a07c628828220a9",
+      "sha256": "230b623943382932c360ac8ecf7cf500b934acb7ecb672aa84cdd05fa86ba381",
       "public_path_adjusted": false
     },
     {
@@ -186,8 +186,8 @@
     },
     {
       "file": "check_capture_output.py",
-      "source_sha256": "987cce733b560071debd8a4d0ff433bdcad85168a3198707de35415c59c432f8",
-      "sha256": "8fd67b3e563fd7edc4ef67dd478383ec643861362975ce555b34ee42d9fe4b08",
+      "source_sha256": "3d2dde6ea3807a606984dc0d0406fea5e4cd5fec3175c928af4bb4b446b58417",
+      "sha256": "c06dc4c27dfdd0c7dd7d7b9ade39482d855978d5d762f5a8653172595ff9ae10",
       "public_path_adjusted": false
     },
     {
@@ -216,8 +216,8 @@
     },
     {
       "file": "check_display_controls_host.py",
-      "source_sha256": "4c701d320cb4d3b86029a6ed9007e46d7e6f7cd6fdc7028bddad76440f1881ef",
-      "sha256": "b66e2dc7238268b4ddf39e0be97414aa474691e539b6356063efe796f0b46257",
+      "source_sha256": "2be8ae02660d64dee417d6f2fdbb4fb62a2f324f9e520802a955769f4bb339bd",
+      "sha256": "3178915b4a0ca44d2dc448e2458660b09a4a7168ae857dae5f4f477705414624",
       "public_path_adjusted": false
     },
     {
@@ -282,14 +282,14 @@
     },
     {
       "file": "check_fsr_metrics_host.py",
-      "source_sha256": "197c02f8db3214cd0ae97a59151b325adf081d38d550d8fe93da03bdbce41adc",
-      "sha256": "c07ec905c7767873c0452f38bd9b984cbb6f0bf090a2f565ac9a9c5f1a6f80e8",
+      "source_sha256": "9bb16eea9953a21a37e9a43cdefa5cb61d3fcd0318ed267ef5e3404038bcbfa2",
+      "sha256": "9c02214aceb848c01d71a52bc64a53af03fdd8ca308dfc7be10a99d52ac77b7c",
       "public_path_adjusted": false
     },
     {
       "file": "check_fsr_pipeline_host.py",
-      "source_sha256": "0ff534c6d938abfe5f2e6b033252359dff09c956b400bce71347f191c7d147a2",
-      "sha256": "ef4efd5dc87bc92d4c0852e5013a3d228d92d4de033478ea93b09e9c1c96362b",
+      "source_sha256": "8a7979c8c075724534402feb6ba6eaa2af17cc9f7e6e5b7fbd806e760368ea4c",
+      "sha256": "31ef406b1aec396ddd820b73522c662e021b30b0d513cc522d79ee60113465a6",
       "public_path_adjusted": false
     },
     {
@@ -306,8 +306,8 @@
     },
     {
       "file": "check_gpu_detail_host.py",
-      "source_sha256": "10e6909d8e1e471ca6d21f5cf32e27fa34b7493d3a522f8279ee6c88ef9a8c72",
-      "sha256": "55cd04cc7c87578a4cc50ff91425fc1ab650411b2a4e2c581fd71e43112dd2d1",
+      "source_sha256": "54f928e6a1f4222dbce7bff9d650b5a4960bbcb761d99c0b1f90cf2ef9b8e635",
+      "sha256": "7c883a53e4b9a7dcebcae59d545177e2d24a429eb4764e5ff2c8dd6b63b0ad86",
       "public_path_adjusted": false
     },
     {
@@ -318,8 +318,8 @@
     },
     {
       "file": "check_graphics_preferences_host.py",
-      "source_sha256": "11f8134564f4e69ab4e5f36d2331257201d2896816059ad1e4f699ced84a8409",
-      "sha256": "4ea63cbc832aaf51196a7d669b4112e4760108841a9f83996911bf68fbc861c6",
+      "source_sha256": "41eca6217aaf1b30dda44c27c9002ffb931bf1b51d25de4c2e092004c5911f10",
+      "sha256": "f2c8450220835718c28060f22ab10bad8026bbd43b2b39d12fda9880ea57bd51",
       "public_path_adjusted": false
     },
     {
@@ -378,8 +378,8 @@
     },
     {
       "file": "check_manual_readback_host.py",
-      "source_sha256": "4d0395f74c1cca67d13a710d3b0135b60a803e124243c10a6f24cc369ac68a9a",
-      "sha256": "c66e55695901d86950bb0884a57e8ffdfcb6ae89344c6c01c1ea3fdce34ce0b0",
+      "source_sha256": "ba0569c1bd5895486fe4b5820fe007f103f7c7fceefd829c1498609b05840531",
+      "sha256": "7e6ec0be759c023c661291c2c7aa2f2b1138351e9621b69426ca794b28f59769",
       "public_path_adjusted": false
     },
     {
@@ -408,14 +408,14 @@
     },
     {
       "file": "check_npc_auto_host.py",
-      "source_sha256": "fe9d5e8f5f0e3bbaba82ad922b24cbe7065c417c9cbb634c7321be1356a8b44c",
-      "sha256": "b950e25e1f4031d5bf009885b8ee780f7f1a44bf5b9a0869192b1a7ab92b4719",
+      "source_sha256": "552ce8a07cddfd3e05f73d9c0463965dfde47ce4bce895e8b8154f43400a42c9",
+      "sha256": "1c0fddb07934f5e4742b2b8bbe580645c6c98b378c3640b13e0b97e2fcacc300",
       "public_path_adjusted": false
     },
     {
       "file": "check_npc_inputs_host.py",
-      "source_sha256": "ea8e3c626915a8015a381dcf65ecef74a3a4933125e6d51eaae8baf2729d395a",
-      "sha256": "0deebfea134360c7cd60ff342ff8b3f7f164d46491c7e4749ccf21a17305d1b8",
+      "source_sha256": "e202b03a8b3703b80d26211a63985a8cbf3bf73f4e6148107e811a169df0703b",
+      "sha256": "c662bdc9a07f35936260b1d57f054172900dab7bb4aa575b28093b93166e27b2",
       "public_path_adjusted": false
     },
     {
@@ -432,8 +432,8 @@
     },
     {
       "file": "check_output_shaders.py",
-      "source_sha256": "81756b5c481b17c3fcc61c375f0e545c1ff097eb0f0affde8f0c5442d62faff9",
-      "sha256": "b5dd42a7d35e365949d7e89b192a71c7725bdae3c0cda4767cdba02ac44b72c8",
+      "source_sha256": "8431dd4cd349e646c33b4ab85926906692a63a00171c8dee3c26508bdc256251",
+      "sha256": "6e8febacc44a38c9231b0320ffb888d41fadf26ff1dc3e7f9dc7116720f0d0c2",
       "public_path_adjusted": false
     },
     {
@@ -666,20 +666,20 @@
     },
     {
       "file": "check_uniform_alpha_async_host.py",
-      "source_sha256": "8c776092d0c4f4aac7c029458301d3ff11cc2692b0100702a6381cecb5d51dbf",
-      "sha256": "7ff7a97c7ca737161444fc506cd419e26063efa1b722275ee89bdb9c0d3e167e",
+      "source_sha256": "2d2efba6fefd6ed0bfe38f6b5e5660403d88171b70a646087ca38b82da7f889f",
+      "sha256": "315ef393b7a26a6af6e1fffe8ee8836b9306e171869fe2811b45c477e9c58216",
       "public_path_adjusted": false
     },
     {
       "file": "check_uniform_alpha_gpu.py",
-      "source_sha256": "ca9c3e33a9684c4e982540d06945dd69a6be1d8b871bc4f0995ce7c4a2271fe0",
-      "sha256": "42727c7f5ac25bb50f2245578995f945ea5c04f714ecc660adfbc40b50631e92",
+      "source_sha256": "c9dfcca6e69ff303efd168b5ab3dcc78016b0eccf7a0e07b50f32b3bedcb021a",
+      "sha256": "bf2683010c9e7c9007ec872f30c39a007eb7f58fe82452597c3d376c4ae7b24d",
       "public_path_adjusted": false
     },
     {
       "file": "check_uniform_alpha_host.py",
-      "source_sha256": "0df54b30a35e0894501df3de123ed661663497b81ac33e5f6c581200308b6c8d",
-      "sha256": "a40a9554540c3ed400435719678598c457e3ce2288c93ffd4d09dde9a022150f",
+      "source_sha256": "d90c937c31a2d7b08d2fa3f242104b9f343275aa66dd51ace070112cabfe8a0f",
+      "sha256": "95aababceb5375ad106c905047ac0f91686c987e2fb21b3ca6c4fa6be18712c3",
       "public_path_adjusted": false
     },
     {
@@ -900,8 +900,8 @@
     },
     {
       "file": "prepare_gpu_detail.py",
-      "source_sha256": "8998b18f40a79b905c9ff225fde4062466cb2ef454cb1adee1464cc46a4c1bcf",
-      "sha256": "8e67c8d3720db9dd84a47466487bb8df7c3a5846dd10ec3abc96b309ce0fed61",
+      "source_sha256": "eeea185f7ddf08ea0197b9ef1be42f659d1b933e07615bada96ff68077b9278f",
+      "sha256": "165541c5f235211cca9c028528fc9d270913729aa0bce4a92db585119402916f",
       "public_path_adjusted": false
     },
     {
@@ -954,8 +954,8 @@
     },
     {
       "file": "prepare_npc_inputs.py",
-      "source_sha256": "534d8342ef3d820c2b1700a5d7b1a99e3604b4ac5c2e8daa4a7a2120678dea39",
-      "sha256": "27a93f415dd5f909a704806c9ec9770589e0ebf3aa29b4315d1e6e3ee81e64bb",
+      "source_sha256": "63a0b180cfc8474f01bb680de726f61b221cbfb3a76d36402e43edefde745a12",
+      "sha256": "a96e0fb6112ddc08aa3460b1ec495b16a81192968ed594b40c9673d4ae952e83",
       "public_path_adjusted": false
     },
     {
@@ -1074,8 +1074,8 @@
     },
     {
       "file": "prepare_switch_graphics.py",
-      "source_sha256": "6f07769e94cb4b08daeb3bd64d07f865b2690e2501ac9faa650448bbbeae2903",
-      "sha256": "41e7593674e00d2c4f01930e887bc25597e77bbc53e9a7e6ed1444faad8e5f0d",
+      "source_sha256": "436954bd7a566c688100f54a457e98a18a523501457c613e0bc8f7f481c2adfa",
+      "sha256": "696ba88886c7e94c65cdc38d3b448e707a063bf15488bbcf6888df81e5499a3d",
       "public_path_adjusted": false
     },
     {
@@ -1266,8 +1266,8 @@
     },
     {
       "file": "game/ports/switch/content_storage_switch.cpp",
-      "source_sha256": "06fce94a725f18d4446c5d4f754204c08d4eb9347865c23c10aed513a2e79aa7",
-      "sha256": "a9311907f971951b7210ce06c06969a5d79690254de493a2706711ee81c51f3a",
+      "source_sha256": "b734ff2aa51530252d5017097825fc66050eea04e981e11b3642e9062a720cac",
+      "sha256": "c9be4155ca9d924a250e870b34d764a07fa68d77f80acd5de537901fef08a334",
       "public_path_adjusted": false
     },
     {
@@ -1290,8 +1290,8 @@
     },
     {
       "file": "game/ports/switch/cpu_sampling_switch.inc",
-      "source_sha256": "a1e402f41e0384f162db4797ee0ac2687907d3cc822c11551a1d51fc243755e4",
-      "sha256": "48f57bf6488cbeeb9225c91ba6bb0a652d81418c5b52890421924cbad3f126f6",
+      "source_sha256": "0be9f520ed71b9880c1c9435d4917d232a9a01058d596bfa1d88da849c6778ac",
+      "sha256": "6bd001fbc69e7d0597a9e0bfaf8ed89820e53596e501ec616b6a6cbd1dd11718",
       "public_path_adjusted": false
     },
     {
@@ -1326,8 +1326,8 @@
     },
     {
       "file": "game/ports/switch/exception_switch.cpp",
-      "source_sha256": "84c11513c2b2904ace7ca0e85b3fc7a9429fd428dec1a00dace0fa0be3e09940",
-      "sha256": "bd8d57d7f6d8a05970649a308f29600bd5f6829e9ddedcc5b5c00656336caddf",
+      "source_sha256": "3cf64cc9dc32d3f27b0cea86fc0a95dc635ba12892d7581ec5daccff963bde07",
+      "sha256": "66c258a5cf831dee19c723b8d9ccc275c45bc61ce46e6c52138ca602258154c9",
       "public_path_adjusted": false
     },
     {
@@ -1392,14 +1392,14 @@
     },
     {
       "file": "game/ports/switch/graphics/destinos.cpp",
-      "source_sha256": "4c4fdd5c33d258827c055008063a174cce9b98b9ebeb5d8a0e09b87a22cd6f33",
-      "sha256": "8c8259d86050ce1c861ce8c434a0344ea642ae2595a737c877291be4babd2a2a",
+      "source_sha256": "2a511cc4a125734d0fbf913cd1d0b210162abb4fd1167ec5ceca43e0c96c64a7",
+      "sha256": "59c69a09e04793596e72e31406d520c54190780e50a18590fb4a6bcdf4181594",
       "public_path_adjusted": false
     },
     {
       "file": "game/ports/switch/graphics/dibujos.cpp",
-      "source_sha256": "27724de6a740503b8670a95ed9f537d5e2a131cb926423931e5514d864fb89fd",
-      "sha256": "4b9437a206498cee9b21d287212f0e7bfbbf7b4808e486bfdf6e27484b12d85c",
+      "source_sha256": "9b5fa652f3ad06e9ea2d5f9abf93116157fadb8c3bfac649eb460ff63b3ed055",
+      "sha256": "e3b47f6ca0f941bc9b9975d6224ddac6701893e4bfd095d310e9d23b46f3b73f",
       "public_path_adjusted": false
     },
     {
@@ -1512,8 +1512,8 @@
     },
     {
       "file": "game/ports/switch/graphics/include/rex/x360/deko/render.h",
-      "source_sha256": "8ddfeb7ae90835d57d5a2137d8b43edbc49fd43d8dd6499f60d134173e58653e",
-      "sha256": "626445cf136b1f4a72319cd4386edcc703f7cb5279059e86b91c704cbae313e4",
+      "source_sha256": "e8d040a76db992e0aba48ffec346fc4a70925ced60237371e2a6781c856a45cf",
+      "sha256": "5fb2f8fe066c336dd7ce61dd4461bcfb9788b50dffbc241cf65f0a1c299b46d9",
       "public_path_adjusted": false
     },
     {
@@ -1560,20 +1560,20 @@
     },
     {
       "file": "game/ports/switch/graphics/npc_inputs.inc",
-      "source_sha256": "01dc1828d60b5749e54b6d5457b49b99224c197f50f56a1886a76cb20b2af8cb",
-      "sha256": "01dc1828d60b5749e54b6d5457b49b99224c197f50f56a1886a76cb20b2af8cb",
+      "source_sha256": "3834d608e1e0cbb310d9267d05694341dc99d95e68baf8313a2536623113b9e8",
+      "sha256": "3834d608e1e0cbb310d9267d05694341dc99d95e68baf8313a2536623113b9e8",
       "public_path_adjusted": false
     },
     {
       "file": "game/ports/switch/graphics/overlay_draw.inc",
-      "source_sha256": "e9e6e6416b2dd48fc3533b7bf6d2f1fb57a6b5b6e182239bda22d6889f0fec96",
-      "sha256": "9df14aebfd1cae80afd2bd89707455c04411dea9a78a376e1579a23430aa1c17",
+      "source_sha256": "caf154dfc5c23aa81d91bf39f2f392e5d952b9579e832507c9bc2f8836564e40",
+      "sha256": "210e8aaee8c0c05bb401d1a1f2d693e550ecc6c8af74547e64f0be5497de26fe",
       "public_path_adjusted": false
     },
     {
       "file": "game/ports/switch/graphics/overlay_geometry.inc",
-      "source_sha256": "6f54db1a741f9006b81685cae4f877dd82cdd28e950e257fe6bc9c4ba213fc11",
-      "sha256": "4a61926f68caef792c4f91e31370cbd2047317d57f5e0fe055550af02e071595",
+      "source_sha256": "6140e6e6307d59fbb9dbe474819adf4ba6a7b0019b940c56dff74a9a5055bff0",
+      "sha256": "6d252a7515feebeeefd0eaa57eae1876f570b58d38d42be5eafe146b0e678fa6",
       "public_path_adjusted": false
     },
     {
@@ -1650,8 +1650,8 @@
     },
     {
       "file": "game/ports/switch/graphics/render_capture.inc",
-      "source_sha256": "ddf799c000d16a851b01fde003c2c54eb1589c16047f209834e59da78c8f7e6c",
-      "sha256": "ddf799c000d16a851b01fde003c2c54eb1589c16047f209834e59da78c8f7e6c",
+      "source_sha256": "79fa922104356eb21632c178bdb7e63adbcf2a9944f6f47706af5c70a91bebc3",
+      "sha256": "79fa922104356eb21632c178bdb7e63adbcf2a9944f6f47706af5c70a91bebc3",
       "public_path_adjusted": false
     },
     {
@@ -1722,8 +1722,8 @@
     },
     {
       "file": "game/ports/switch/graphics/ufc3_gpu.cpp",
-      "source_sha256": "0f9089cdf47a3ca3dafdfcc06d666d906777e3841ab5b665f647cba469bc569a",
-      "sha256": "a328e1222fb2dacb139e17cdc10bbff701d9623a1eb56223a70434c680dd7a2b",
+      "source_sha256": "ffe0d0e40d6e688ed1224fea10ce672862e2252544e6b3539d5e57a5383fedb7",
+      "sha256": "db3becae77336ff537efa44447e499ccf2fbd9ba2e8b2815af359e59c824601b",
       "public_path_adjusted": false
     },
     {
@@ -2220,8 +2220,8 @@
     },
     {
       "file": "runtime/startup_probe_main.cpp",
-      "source_sha256": "365103b5e2d85b9a6c9c21d6fc31956ac93fa5bdc8312dfb6a1fb5e4d92c016f",
-      "sha256": "36fae5c42997950b0dd4121cc66dbbdd3b4d8482a154abcbfdd28c8bb2a203d5",
+      "source_sha256": "d133d4bfa988c4f7b0cd4f1a3ec847d94cde76b3e78a5619bb7ea0fe953ff59b",
+      "sha256": "3b85ebecaee49a34686124c048dda9679103ee03b924b00e9661ea3990e72df9",
       "public_path_adjusted": false
     },
     {
@@ -2604,14 +2604,14 @@
     },
     {
       "file": "check_resolve_lifetime_host.py",
-      "source_sha256": "f554676c99d2ed7e078cbc2ed8c454d8f536fa25bc800b67e0938d2ea5169d3d",
-      "sha256": "f554676c99d2ed7e078cbc2ed8c454d8f536fa25bc800b67e0938d2ea5169d3d",
+      "source_sha256": "e4b459ab7fcb25db81ea04f3a8876fed9b415ba2dd563359b62e7bae112a7f71",
+      "sha256": "69d67b27f3ad46bfce406ff69c9738a6cd6eab9e1ad0b8902a3b59f1609d5a2e",
       "public_path_adjusted": false
     },
     {
       "file": "check_resolve_fetch_host.py",
-      "source_sha256": "fe926e54f3b51378f303692665c6f268310305f3d09892913c9254e22d375d4e",
-      "sha256": "fe926e54f3b51378f303692665c6f268310305f3d09892913c9254e22d375d4e",
+      "source_sha256": "052eab59afc0a5669c90223237cc7a5d576343319e2d373b85bfab53780513c1",
+      "sha256": "67b1e62caabe69c77f22f672d0a6c9504053da4c9da0daf8629f487c191d71cb",
       "public_path_adjusted": false
     },
     {
@@ -2624,6 +2624,30 @@
       "file": "game/ports/switch/graphics/resolve_fetch.inc",
       "source_sha256": "c5adebd79e8c1bb83e2e1434ee54b3e0a41a04ae4a912625a3802d915ea9ecbd",
       "sha256": "c5adebd79e8c1bb83e2e1434ee54b3e0a41a04ae4a912625a3802d915ea9ecbd",
+      "public_path_adjusted": false
+    },
+    {
+      "file": "prepare_capture_objects.py",
+      "source_sha256": "c752049bb714aef6b898b1b1591173ed2a7023750132247ebbb90af2e42f803d",
+      "sha256": "17903ed91082407e3659d71d983242c26b5a8f2013c10c5dd97349128061bc66",
+      "public_path_adjusted": false
+    },
+    {
+      "file": "analyze_captured_objects.py",
+      "source_sha256": "3e88a6708822bffe3e67199427d47befea3452e9906b599b60a4b3b6cca58a23",
+      "sha256": "3e88a6708822bffe3e67199427d47befea3452e9906b599b60a4b3b6cca58a23",
+      "public_path_adjusted": false
+    },
+    {
+      "file": "check_capture_objects_host.py",
+      "source_sha256": "a1ff07387bf2f3c1cc034a0b580373f5d987ad744b4c5909178b551a1497850e",
+      "sha256": "a1ff07387bf2f3c1cc034a0b580373f5d987ad744b4c5909178b551a1497850e",
+      "public_path_adjusted": false
+    },
+    {
+      "file": "game/ports/switch/graphics/capture_mesh.inc",
+      "source_sha256": "1dab90b810f2fa249038237c5125132a6707ed31d12f9e051f1899764fd3c0ac",
+      "sha256": "1dab90b810f2fa249038237c5125132a6707ed31d12f9e051f1899764fd3c0ac",
       "public_path_adjusted": false
     }
   ],
@@ -2640,7 +2664,9 @@
     "checksums": "SHA-256 of published Git blob bytes",
     "console_performance_0137_verified": false,
     "console_performance_0138_verified": false,
-    "selection_lower_leg_clipping_hardware_fixed": false
+    "selection_lower_leg_clipping_hardware_fixed": false,
+    "console_performance_0139_verified": false,
+    "capture_0139_hardware_verified": false
   },
   "publication_files": [
     {
@@ -2654,6 +2680,10 @@
     {
       "file": "analyze_boot_services.py",
       "sha256": "679a88f41795a77e541f6d2b94c1caedd5077adff806ff77d1255eee8260b083"
+    },
+    {
+      "file": "analyze_captured_objects.py",
+      "sha256": "3e88a6708822bffe3e67199427d47befea3452e9906b599b60a4b3b6cca58a23"
     },
     {
       "file": "analyze_cpu_samples.py",
@@ -2701,7 +2731,7 @@
     },
     {
       "file": "build_kernel_runtime.py",
-      "sha256": "fdab4e0dfe58c5e571e4f31bc4745bd636c5a01fe773484739705c25d35c4fea"
+      "sha256": "5b64d44cbdba4f3cc64b788bee24af72aa81dba29cdf6aff1cb6c1ced1a06d74"
     },
     {
       "file": "build_launch_014.py",
@@ -2764,8 +2794,12 @@
       "sha256": "8a38cf84c7e9662a4e7469d9442511eb243b8686a62d751a18755c72982c115c"
     },
     {
+      "file": "check_capture_objects_host.py",
+      "sha256": "a1ff07387bf2f3c1cc034a0b580373f5d987ad744b4c5909178b551a1497850e"
+    },
+    {
       "file": "check_capture_output.py",
-      "sha256": "8fd67b3e563fd7edc4ef67dd478383ec643861362975ce555b34ee42d9fe4b08"
+      "sha256": "c06dc4c27dfdd0c7dd7d7b9ade39482d855978d5d762f5a8653172595ff9ae10"
     },
     {
       "file": "check_constant_runs_native.py",
@@ -2785,7 +2819,7 @@
     },
     {
       "file": "check_display_controls_host.py",
-      "sha256": "b66e2dc7238268b4ddf39e0be97414aa474691e539b6356063efe796f0b46257"
+      "sha256": "3178915b4a0ca44d2dc448e2458660b09a4a7168ae857dae5f4f477705414624"
     },
     {
       "file": "check_dpc_queue.py",
@@ -2829,11 +2863,11 @@
     },
     {
       "file": "check_fsr_metrics_host.py",
-      "sha256": "c07ec905c7767873c0452f38bd9b984cbb6f0bf090a2f565ac9a9c5f1a6f80e8"
+      "sha256": "9c02214aceb848c01d71a52bc64a53af03fdd8ca308dfc7be10a99d52ac77b7c"
     },
     {
       "file": "check_fsr_pipeline_host.py",
-      "sha256": "ef4efd5dc87bc92d4c0852e5013a3d228d92d4de033478ea93b09e9c1c96362b"
+      "sha256": "31ef406b1aec396ddd820b73522c662e021b30b0d513cc522d79ee60113465a6"
     },
     {
       "file": "check_fullscreen_scaler.py",
@@ -2845,7 +2879,7 @@
     },
     {
       "file": "check_gpu_detail_host.py",
-      "sha256": "55cd04cc7c87578a4cc50ff91425fc1ab650411b2a4e2c581fd71e43112dd2d1"
+      "sha256": "7c883a53e4b9a7dcebcae59d545177e2d24a429eb4764e5ff2c8dd6b63b0ad86"
     },
     {
       "file": "check_gpu_wait_host.py",
@@ -2853,7 +2887,7 @@
     },
     {
       "file": "check_graphics_preferences_host.py",
-      "sha256": "4ea63cbc832aaf51196a7d669b4112e4760108841a9f83996911bf68fbc861c6"
+      "sha256": "f2c8450220835718c28060f22ab10bad8026bbd43b2b39d12fda9880ea57bd51"
     },
     {
       "file": "check_graphics_runtime_compatibility.py",
@@ -2893,7 +2927,7 @@
     },
     {
       "file": "check_manual_readback_host.py",
-      "sha256": "c66e55695901d86950bb0884a57e8ffdfcb6ae89344c6c01c1ea3fdce34ce0b0"
+      "sha256": "7e6ec0be759c023c661291c2c7aa2f2b1138351e9621b69426ca794b28f59769"
     },
     {
       "file": "check_manual_vfetch.py",
@@ -2913,11 +2947,11 @@
     },
     {
       "file": "check_npc_auto_host.py",
-      "sha256": "b950e25e1f4031d5bf009885b8ee780f7f1a44bf5b9a0869192b1a7ab92b4719"
+      "sha256": "0f0853d5cd2750e3d5a9a8a67edba23ea0319a7054e57e52ae33f76fcf5f67fd"
     },
     {
       "file": "check_npc_inputs_host.py",
-      "sha256": "0deebfea134360c7cd60ff342ff8b3f7f164d46491c7e4749ccf21a17305d1b8"
+      "sha256": "c662bdc9a07f35936260b1d57f054172900dab7bb4aa575b28093b93166e27b2"
     },
     {
       "file": "check_offline_menu_path.py",
@@ -2929,7 +2963,7 @@
     },
     {
       "file": "check_output_shaders.py",
-      "sha256": "b5dd42a7d35e365949d7e89b192a71c7725bdae3c0cda4767cdba02ac44b72c8"
+      "sha256": "6e8febacc44a38c9231b0320ffb888d41fadf26ff1dc3e7f9dc7116720f0d0c2"
     },
     {
       "file": "check_overlay.py",
@@ -2985,11 +3019,11 @@
     },
     {
       "file": "check_resolve_fetch_host.py",
-      "sha256": "fe926e54f3b51378f303692665c6f268310305f3d09892913c9254e22d375d4e"
+      "sha256": "67b1e62caabe69c77f22f672d0a6c9504053da4c9da0daf8629f487c191d71cb"
     },
     {
       "file": "check_resolve_lifetime_host.py",
-      "sha256": "f554676c99d2ed7e078cbc2ed8c454d8f536fa25bc800b67e0938d2ea5169d3d"
+      "sha256": "69d67b27f3ad46bfce406ff69c9738a6cd6eab9e1ad0b8902a3b59f1609d5a2e"
     },
     {
       "file": "check_resolve_readback.py",
@@ -3093,15 +3127,15 @@
     },
     {
       "file": "check_uniform_alpha_async_host.py",
-      "sha256": "7ff7a97c7ca737161444fc506cd419e26063efa1b722275ee89bdb9c0d3e167e"
+      "sha256": "315ef393b7a26a6af6e1fffe8ee8836b9306e171869fe2811b45c477e9c58216"
     },
     {
       "file": "check_uniform_alpha_gpu.py",
-      "sha256": "42727c7f5ac25bb50f2245578995f945ea5c04f714ecc660adfbc40b50631e92"
+      "sha256": "bf2683010c9e7c9007ec872f30c39a007eb7f58fe82452597c3d376c4ae7b24d"
     },
     {
       "file": "check_uniform_alpha_host.py",
-      "sha256": "a40a9554540c3ed400435719678598c457e3ce2288c93ffd4d09dde9a022150f"
+      "sha256": "95aababceb5375ad106c905047ac0f91686c987e2fb21b3ca6c4fa6be18712c3"
     },
     {
       "file": "check_vblank_power_host.py",
@@ -3200,12 +3234,16 @@
       "sha256": "f1cf335c5181c93578013eb7efcef3b9b36f3d0aeeabca989081bc7697ae1c62"
     },
     {
+      "file": "docs/CAPTURES-0.139.md",
+      "sha256": "b4a14573ffb7825d63db0700fc07b90006e5676ba0aad976a41cbadba3ece813"
+    },
+    {
       "file": "docs/DOWNLOADS.md",
-      "sha256": "26eb263a10efd15d93673bda6e7ddbf789631bbdf8187c388508869e999caabe"
+      "sha256": "728256bdeb6e8c8f079660dce66afb9d23d9b651b4352b79e8514c709e616719"
     },
     {
       "file": "docs/INSTALLATION.md",
-      "sha256": "0ab2c28d6428a25dea8e6fa4b83d1ba9ecb4b8bb2eceb27d7049a3c791ec591a"
+      "sha256": "e872c0f254fbf4fcd846c62c1b98794b58fa6e3cc2dc81827a7e6bc4b55717fa"
     },
     {
       "file": "docs/LANGUAGE.md",
@@ -3217,7 +3255,7 @@
     },
     {
       "file": "docs/STATUS.md",
-      "sha256": "18639896df581079c9593e56f3875ea331b53110ee2d687e48fe401099f579bd"
+      "sha256": "7f872389bb8dcfd0d86122170e6ca31a415ce5b35711cf6467452c072ad15620"
     },
     {
       "file": "external/fidelityfx-fsr/ffx_a.h",
@@ -3297,7 +3335,7 @@
     },
     {
       "file": "game/ports/switch/content_storage_switch.cpp",
-      "sha256": "a9311907f971951b7210ce06c06969a5d79690254de493a2706711ee81c51f3a"
+      "sha256": "c9be4155ca9d924a250e870b34d764a07fa68d77f80acd5de537901fef08a334"
     },
     {
       "file": "game/ports/switch/cpu_abi.cpp",
@@ -3313,7 +3351,7 @@
     },
     {
       "file": "game/ports/switch/cpu_sampling_switch.inc",
-      "sha256": "48f57bf6488cbeeb9225c91ba6bb0a652d81418c5b52890421924cbad3f126f6"
+      "sha256": "6bd001fbc69e7d0597a9e0bfaf8ed89820e53596e501ec616b6a6cbd1dd11718"
     },
     {
       "file": "game/ports/switch/dpc_queue.inc",
@@ -3337,7 +3375,7 @@
     },
     {
       "file": "game/ports/switch/exception_switch.cpp",
-      "sha256": "bd8d57d7f6d8a05970649a308f29600bd5f6829e9ddedcc5b5c00656336caddf"
+      "sha256": "66c258a5cf831dee19c723b8d9ccc275c45bc61ce46e6c52138ca602258154c9"
     },
     {
       "file": "game/ports/switch/fat_time_switch.h",
@@ -3368,6 +3406,10 @@
       "sha256": "2e8419536e15bb5ae65694c482ebf6ef4db361cd913289f99190fadf703e0b22"
     },
     {
+      "file": "game/ports/switch/graphics/capture_mesh.inc",
+      "sha256": "1dab90b810f2fa249038237c5125132a6707ed31d12f9e051f1899764fd3c0ac"
+    },
+    {
       "file": "game/ports/switch/graphics/compilador.cpp",
       "sha256": "2474402cab3e73be95be2c566e63f150e844bf78855bc9fe8fb002edfdc4bed4"
     },
@@ -3381,11 +3423,11 @@
     },
     {
       "file": "game/ports/switch/graphics/destinos.cpp",
-      "sha256": "8c8259d86050ce1c861ce8c434a0344ea642ae2595a737c877291be4babd2a2a"
+      "sha256": "59c69a09e04793596e72e31406d520c54190780e50a18590fb4a6bcdf4181594"
     },
     {
       "file": "game/ports/switch/graphics/dibujos.cpp",
-      "sha256": "4b9437a206498cee9b21d287212f0e7bfbbf7b4808e486bfdf6e27484b12d85c"
+      "sha256": "e3b47f6ca0f941bc9b9975d6224ddac6701893e4bfd095d310e9d23b46f3b73f"
     },
     {
       "file": "game/ports/switch/graphics/display_interval.inc",
@@ -3461,7 +3503,7 @@
     },
     {
       "file": "game/ports/switch/graphics/include/rex/x360/deko/render.h",
-      "sha256": "626445cf136b1f4a72319cd4386edcc703f7cb5279059e86b91c704cbae313e4"
+      "sha256": "5fb2f8fe066c336dd7ce61dd4461bcfb9788b50dffbc241cf65f0a1c299b46d9"
     },
     {
       "file": "game/ports/switch/graphics/instance_packet_plan.inc",
@@ -3493,15 +3535,15 @@
     },
     {
       "file": "game/ports/switch/graphics/npc_inputs.inc",
-      "sha256": "01dc1828d60b5749e54b6d5457b49b99224c197f50f56a1886a76cb20b2af8cb"
+      "sha256": "65b522b6f7b8819bb3e92bf44be9e3dfe7bccb814d7b643481df328c6d049a2e"
     },
     {
       "file": "game/ports/switch/graphics/overlay_draw.inc",
-      "sha256": "9df14aebfd1cae80afd2bd89707455c04411dea9a78a376e1579a23430aa1c17"
+      "sha256": "210e8aaee8c0c05bb401d1a1f2d693e550ecc6c8af74547e64f0be5497de26fe"
     },
     {
       "file": "game/ports/switch/graphics/overlay_geometry.inc",
-      "sha256": "4a61926f68caef792c4f91e31370cbd2047317d57f5e0fe055550af02e071595"
+      "sha256": "6d252a7515feebeeefd0eaa57eae1876f570b58d38d42be5eafe146b0e678fa6"
     },
     {
       "file": "game/ports/switch/graphics/overlay_shaders.inc",
@@ -3553,7 +3595,7 @@
     },
     {
       "file": "game/ports/switch/graphics/render_capture.inc",
-      "sha256": "ddf799c000d16a851b01fde003c2c54eb1589c16047f209834e59da78c8f7e6c"
+      "sha256": "79fa922104356eb21632c178bdb7e63adbcf2a9944f6f47706af5c70a91bebc3"
     },
     {
       "file": "game/ports/switch/graphics/render_service_checks.inc",
@@ -3609,7 +3651,7 @@
     },
     {
       "file": "game/ports/switch/graphics/ufc3_gpu.cpp",
-      "sha256": "a328e1222fb2dacb139e17cdc10bbff701d9623a1eb56223a70434c680dd7a2b"
+      "sha256": "db3becae77336ff537efa44447e499ccf2fbd9ba2e8b2815af359e59c824601b"
     },
     {
       "file": "game/ports/switch/graphics/ufc3_gpu.h",
@@ -3912,6 +3954,10 @@
       "sha256": "51270d2fdd972f8852de3a61640e4c8d8ed6a0d1b530fee7e0322cf63017647a"
     },
     {
+      "file": "prepare_capture_objects.py",
+      "sha256": "17903ed91082407e3659d71d983242c26b5a8f2013c10c5dd97349128061bc66"
+    },
+    {
       "file": "prepare_cpu_draw_cache.py",
       "sha256": "f175254347d6df8ec37a2c70d80ca7fade5307bae5e1bfeefa1e641dd6884b33"
     },
@@ -3965,7 +4011,7 @@
     },
     {
       "file": "prepare_gpu_detail.py",
-      "sha256": "8e67c8d3720db9dd84a47466487bb8df7c3a5846dd10ec3abc96b309ce0fed61"
+      "sha256": "165541c5f235211cca9c028528fc9d270913729aa0bce4a92db585119402916f"
     },
     {
       "file": "prepare_graphics_shaders.py",
@@ -4001,7 +4047,7 @@
     },
     {
       "file": "prepare_npc_inputs.py",
-      "sha256": "27a93f415dd5f909a704806c9ec9770589e0ebf3aa29b4315d1e6e3ee81e64bb"
+      "sha256": "a96e0fb6112ddc08aa3460b1ec495b16a81192968ed594b40c9673d4ae952e83"
     },
     {
       "file": "prepare_overlay.py",
@@ -4089,7 +4135,7 @@
     },
     {
       "file": "prepare_switch_graphics.py",
-      "sha256": "41e7593674e00d2c4f01930e887bc25597e77bbc53e9a7e6ed1444faad8e5f0d"
+      "sha256": "696ba88886c7e94c65cdc38d3b448e707a063bf15488bbcf6888df81e5499a3d"
     },
     {
       "file": "prepare_switch_timers.py",
@@ -4133,7 +4179,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "706eb06ff0cca3198b243ab859198a9e37085a93356c61eca5553fd661ffa9b3"
+      "sha256": "473dc28d57bbd7b29a786b0765f877284ca8d02ba76df5af4657f45dbd0417d0"
     },
     {
       "file": "regenerate.py",
@@ -4261,7 +4307,7 @@
     },
     {
       "file": "runtime/startup_probe_main.cpp",
-      "sha256": "36fae5c42997950b0dd4121cc66dbbdd3b4d8482a154abcbfdd28c8bb2a203d5"
+      "sha256": "3b85ebecaee49a34686124c048dda9679103ee03b924b00e9661ea3990e72df9"
     },
     {
       "file": "runtime/startup_watchdog.inc",
@@ -4513,7 +4559,7 @@
     },
     {
       "file": "VERSION",
-      "sha256": "edce04b0926c2b138395ca3851f22720a6057be964dc17889988fab7b3234c03"
+      "sha256": "53510bb6ed69a24f7f1513b36ab2e082acc8ed4a372503f90ece31062f8548cb"
     }
   ]
 }

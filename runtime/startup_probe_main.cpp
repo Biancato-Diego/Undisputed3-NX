@@ -2256,13 +2256,13 @@ int main(int argc, char** argv) {
     REXLOG_INFO("[video-default] initial1280x720; saved resolution restored before renderer initialization;540p requires restart");
     bool ready = false;
     bool diagnostic_console_active = true;
-    REXLOG_INFO("UFC3 native runtime 0.138.0; native deko3d graphics / PM4 ring / translated shader library; original game entrypoint after preflight");
+    REXLOG_INFO("UFC3 native runtime 0.139.0; native deko3d graphics / PM4 ring / translated shader library; original game entrypoint after preflight");
     rex::FlushLogging();
     try {
         if (!InitializeNativeFaultReport()) throw std::runtime_error("Emergency fault report file verification failed");
         REXLOG_INFO("Native emergency report / preopened SD file / synthetic context roundtrip / reset before launch: PASS");
         StartupWatchdog watchdog;
-        std::printf("UFC3 - Startup 0.138\nInicializando...\nDetalhes: /switch/ufc3/runtime.log\n");
+        std::printf("UFC3 - Startup 0.139\nInicializando...\nDetalhes: /switch/ufc3/runtime.log\n");
         consoleUpdate(nullptr);
         if (!VerifyExceptionResume()) throw std::runtime_error("Native recoverable fault/register resume failed");
         REXLOG_INFO("Native recoverable write fault / GPR SIMD FP register resume: PASS");

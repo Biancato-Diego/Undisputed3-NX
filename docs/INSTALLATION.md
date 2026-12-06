@@ -2,10 +2,10 @@
 
 The GitHub source ZIP is **not a playable installation package**. [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases) provide NRO updates for an **existing compatible installation**. The update does not include the original game data, a forwarder NSP, or the required game shader libraries. Keep those files from your existing installation. A complete clean-checkout build workflow is still being consolidated; see [BUILD.md](BUILD.md).
 
-## Quick update to 0.138
+## Quick update to 0.139
 
 1. Fully close the game and back up your existing `switch/ufc3/` directory.
-2. Download `Undisputed3-NX-0.138-update.zip` from the 0.138 release and extract it.
+2. Download `Undisputed3-NX-0.139-update.zip` from the 0.139 release and extract it.
 3. Merge its `switch` directory into the root of the SD card, replacing only `switch/ufc3/ufc3-runtime.nro`.
 4. Keep your existing game data, shader libraries, saves, caches, settings, and forwarder.
 5. Launch the game again. No NSP reinstallation is needed if the existing forwarder already targets this NRO path.

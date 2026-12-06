@@ -75,4 +75,4 @@ p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,te
 p=subprocess.run([str(w/'test.exe')],capture_output=True,text=True,cwd=w);assert p.returncode==0,p.stdout+p.stderr
 r=dict(result='PASS',cases=int(p.stdout),actual_production_headers_executed=True,menu_all_rows_both_languages=True,vsync_failed_apply_retried=True,hidden_hud_has_no_upload=True,frameskip_only_output=True,menu_never_skipped=True,aa_off_preserves_fsr=True,fsr_diagnostic_preserves_aa=True,hardware_performance_verified=False,auto_fps_toggle_and_reset=True)
 r['source_sha256']={n:hashlib.sha256((root/'game/ports/switch/graphics'/n).read_bytes()).hexdigest() for n in ('overlay_state.inc','overlay_draw.inc','overlay_geometry.inc','display_interval.inc')}
-(root/'reports/display-controls-host-0.138.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))
+(root/'reports/display-controls-host-0.139.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))

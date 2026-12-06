@@ -17,4 +17,4 @@ def one(flags):
  return dict(flags=flags,bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(one,range(32)))
 r=dict(result='PASS',actual_generated_output_variants=32,variants=rows,gamma_bypass_variants_compiled=True,standalone_native_rcas_removed=True,switch_rendered=False)
-(root/'reports/output-shaders-host-0.138.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))
+(root/'reports/output-shaders-host-0.139.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))

@@ -6,7 +6,8 @@
 namespace ufc3::gpu::overlay {
 template<class Core> void Draw(Core& core,DkCmdBuf cmd){
  const bool menu_visible=visible.load(std::memory_order_acquire),fps_visible=show_fps.load();
- if(!menu_visible&&!fps_visible)return;
+ const bool capture_visible=ufc3::gpu::capture::Notice();
+ if(!menu_visible&&!fps_visible&&!capture_visible)return;
  static DkShader vertex{},fragment{};static bool loaded=false,attempted=false;
  if(!attempted){attempted=true;loaded=core.CargarShader(vertex,vert,"config menu vertex")&&core.CargarShader(fragment,frag,"config menu fragment");}
  if(!loaded)return;
@@ -16,6 +17,11 @@ template<class Core> void Draw(Core& core,DkCmdBuf cmd){
  const auto* geometry=fps_visible?&fps:&empty;
  if(menu_visible){
   menu=Geometry();if(fps_visible)menu.insert(menu.end(),fps.begin(),fps.end());geometry=&menu;
+ }
+ if(capture_visible){
+  auto notice=CaptureGeometry();
+  if(!menu_visible)menu.assign(geometry->begin(),geometry->end());
+  menu.insert(menu.end(),notice.begin(),notice.end());geometry=&menu;
  }
  const uint32_t bytes=uint32_t(geometry->size()*sizeof(Vertex));
  const auto upload=core.Reservar(bytes,DK_UNIFORM_BUF_ALIGNMENT);

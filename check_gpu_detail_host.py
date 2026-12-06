@@ -79,4 +79,4 @@ for folder in ['0.133','0.134']:
 assert len(fixtures)==5
 assert 'const bool repetir = false;' in (r/'game/ports/switch/graphics/dibujos.cpp').read_text()
 proof=dict(result='PASS',checks=int(p.stdout),capture_fixtures=fixtures,original_draws_only=True,max_detail_frames=3,only_after_gpu_fence=True,normal_mode_no_gpu_profile=True,hardware_skin_and_fps_verified=False,sources={n:hashlib.sha256((r/n).read_bytes()).hexdigest()for n in ['prepare_gpu_detail.py','game/ports/switch/graphics/ui_canvas.inc','game/ports/switch/graphics/dibujos.cpp','game/ports/switch/graphics/destinos.cpp','game/ports/switch/graphics/ufc3_gpu.cpp']})
-(r/'reports/gpu-detail-host-0.138.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))
+(r/'reports/gpu-detail-host-0.139.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))

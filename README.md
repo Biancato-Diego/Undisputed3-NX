@@ -8,7 +8,7 @@ Fighter selection and rendered fights are working. Performance, audiovisual corr
 
 ## Download and install
 
-**Already have the port installed?** Download the [0.138 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.138.0/Undisputed3-NX-0.138-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.138-update.zip`.
+**Already have the port installed?** Download the [0.139 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.139.0/Undisputed3-NX-0.139-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.139-update.zip`.
 
 Fully close the game, extract the ZIP, and merge its `switch` folder into the root of your SD card. Replace only `switch/ufc3/ufc3-runtime.nro`; keep your existing game data, shader libraries, saves, settings, and forwarder.
 
@@ -58,7 +58,18 @@ Recent heavy-scene samples put native GPU work around **21–23 ms**, with sampl
 
 Earlier handheld sessions reported roughly **8–10 W** under different clocks and conditions. A 5 W gameplay target has not been demonstrated. Lower resolution alone has not delivered the required performance improvement.
 
-## What changed in snapshot 0.138
+## What changed in snapshot 0.139
+
+This is a **diagnostic capture update**, not a confirmed visual or performance fix.
+
+- Manual captures no longer silently stop after four uses. Requests wait until previous image readbacks drain; each launch uses its own session directory.
+- A short status message below the existing FPS HUD reports queued, recording, saved, or file error. The existing FPS counter and its setting are preserved.
+- Draw traces include draw IDs, effective scissor, raw window/scissor registers and viewport transforms. Main-view depth-tested geometry can be streamed into a bounded object archive with indices, vertex streams, constants and patched vertex microcode. Omitted records and failures are reported.
+- An additional `antes_interface_cN.ppm` image, when available, records the 3D scene before known UI draws. This helps distinguish selection-model clipping from an interface overlay.
+
+The writer/reader and manual-capture host regression passed 87 checks, including 20 captures in one process. Actual console capture behavior still needs validation. Lower-leg clipping during fighter selection, submission UI scaling, and the raised mat object remain unresolved. [Capture instructions and object format](docs/CAPTURES-0.139.md).
+
+## Previous stability work: snapshot 0.138
 
 This update addresses two concrete problems captured in the 0.137 console session:
 

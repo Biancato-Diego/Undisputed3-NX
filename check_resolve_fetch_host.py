@@ -57,4 +57,4 @@ batch=work/'build.cmd';batch.write_text('@echo off\ncd /d "%~dp0"\ncall "C:/Buil
 p=subprocess.run(['cmd.exe','/d','/c',str(batch)],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 cases=int(subprocess.check_output([str(exe)],text=True));assert cases==4100,cases
 result=dict(result='PASS',cases=cases,production_lookup_executed=True,captured_albedo_base='1C89F000',captured_albedo_format=20,captured_albedo_size=[1024,1024],stale_resolve_format=6,stale_resolve_size=[64,64],old_collision_reproduced=True,blocked_compressed_resolve_lookup=True,native_540_compatible_fallback_preserved=True,switch_skin_fix_verified=False,source_sha256=hashlib.sha256(body.encode()).hexdigest())
-(root/'reports/resolve-fetch-host-0.138.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+(root/'reports/resolve-fetch-host-0.139.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

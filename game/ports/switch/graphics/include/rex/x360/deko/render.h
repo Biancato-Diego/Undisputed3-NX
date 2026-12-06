@@ -409,6 +409,9 @@ class RenderDk final : public DestinosNativos {
   };
 
   // ---- Output (nfsmw_dk_destinos.cpp)
+  unsigned object_capture_=0,object_draw_=0;
+  const ImagenDk* object_scene_=nullptr;
+  bool object_scene_saved_=false;
   bool CrearShadersSalida();
   const DkShader* ShaderRampa(uint32_t variante);
   bool PintarSalida(DkImage& salida, uint32_t ancho_salida, uint32_t alto_salida, const ImagenDk& origen, uint32_t ancho,

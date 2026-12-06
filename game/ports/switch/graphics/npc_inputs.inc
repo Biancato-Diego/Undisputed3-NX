@@ -21,9 +21,9 @@ inline uint32_t LinearBc3Bytes(const uint32_t* f){
 // vertex-format/lighting errors, which the shaded image alone cannot do.
 struct VertexHead {const uint8_t* data;uint32_t bytes,slot,endian,stride;};
 inline bool Dump(unsigned capture,unsigned ps,unsigned vs,const uint32_t* fetch,std::span<const uint32_t> microcode,std::span<const VertexHead> vertices,const uint8_t* physical,const std::string& directory){
- static bool attempted[9]{};
- if(!capture||capture>8||ps!=238||attempted[capture])return false;
- attempted[capture]=true;
+ static unsigned attempted=0;
+ if(!capture||ps!=238||!fetch||!physical||attempted==capture)return false;
+ attempted=capture;
  const std::string prefix=directory+"/npc_c"+std::to_string(capture);
  FILE* meta=std::fopen((prefix+"_inputs.txt").c_str(),"wb");if(!meta)return false;
  bool okay=std::fprintf(meta,"PS=%u VS=%u\nMicrocode is host little-endian u32. Texture/vertex bytes are unchanged guest physical memory.\n",ps,vs)>0;

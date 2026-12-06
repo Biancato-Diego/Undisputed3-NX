@@ -35,6 +35,12 @@ int main(int argc,char**argv){using namespace ufc3::gpu;
  }
  for(unsigned i=0;i<10000;++i){fetch[1]=0x5054;Check(gate.Admit(238,999,fetch)==0);}
  Check(gate.used==4);Check(!npc_capture::Dump(9,238,295,nullptr,{}, {},nullptr,"."));
+ Check(!npc_capture::Dump(9,238,295,fetch,{}, {},nullptr,"."));
+ if(enabled){
+  Check(npc_capture::Dump(9,238,295,fetch,microcode,{},memory.data(),"."));
+  Check(!npc_capture::Dump(9,238,295,fetch,microcode,{},memory.data(),"."));
+  for(const auto&suffix:{"_inputs.txt","_vs.bin","_t0.bc3"})Check(std::remove((std::string("npc_c9")+suffix).c_str())==0);
+ }
  printf("PASS %u checks;mode=%u;one-shot flag;four variants;manual IDs reserved;exact raw texture bytes\n",checks,unsigned(enabled));
 }
 '''
@@ -49,5 +55,5 @@ for mode in ['0','1']:
 src=(r/'game/ports/switch/graphics/dibujos.cpp').read_text()
 assert 'if(!volcando_captura_ && ps && ps->numero==238 && ufc3::gpu::npc_auto::Enabled())' in src
 assert src.index('npc_gate.Admit(')<src.index('npc_capture::Dump(')<src.index('  cortar_etapa(0);')
-report=dict(result='PASS',version='0.138.0',outputs=outputs,one_shot_file_consumed=True,max_automatic_variants=4,manual_ids_reserved=True,raw_texture_bytes_preserved=True,flag_required=True,normal_gameplay_gpu_commands_unchanged=True,skin_fixed=False,sources={name:hashlib.sha256((r/name).read_bytes()).hexdigest() for name in ['game/ports/switch/graphics/npc_auto_capture.inc','game/ports/switch/graphics/npc_inputs.inc','prepare_npc_inputs.py','game/ports/switch/graphics/dibujos.cpp']})
-(r/'reports/npc-auto-host-0.138.json').write_text(json.dumps(report,indent=2));print('\n'.join(outputs))
+report=dict(result='PASS',version='0.139.0',outputs=outputs,one_shot_file_consumed=True,max_automatic_variants=4,manual_ids_reserved=True,raw_texture_bytes_preserved=True,flag_required=True,normal_gameplay_gpu_commands_unchanged=True,skin_fixed=False,sources={name:hashlib.sha256((r/name).read_bytes()).hexdigest() for name in ['game/ports/switch/graphics/npc_auto_capture.inc','game/ports/switch/graphics/npc_inputs.inc','prepare_npc_inputs.py','game/ports/switch/graphics/dibujos.cpp']})
+(r/'reports/npc-auto-host-0.139.json').write_text(json.dumps(report,indent=2));print('\n'.join(outputs))

@@ -161,6 +161,20 @@ inline const std::vector<Vertex>& FpsGeometry(){
  }
  return cached;
 }
+inline std::vector<Vertex> CaptureGeometry(){
+ std::vector<Vertex> v;
+ if(!ufc3::gpu::capture::Notice())return v;
+ const bool en=ufc3::language::English();const auto id=ufc3::gpu::capture::started_capture.load();
+ char label[80];
+ const char* state=ufc3::gpu::capture::manual_requested.load()?(en?"QUEUED":"NA FILA"):
+   ufc3::gpu::capture::failed_capture.load()==id?(en?"FILE ERROR":"ERRO DE ARQUIVO"):
+   ufc3::gpu::capture::saved_capture.load()==id?(en?"SAVED":"SALVA"):(en?"RECORDING":"GRAVANDO");
+ std::snprintf(label,sizeof(label),"CAPTURA C%u: %s",id,state);
+ Rect(v,0,48,1000,44,{.015f,.02f,.025f,1});Text(v,6,53,label,{1,.85f,.25f,1});
+ for(auto& p:v){const float x=(p.x/.85f+1.f)*640.f,y=(1.f-p.y/.85f)*360.f;
+  p.x=(12.f+x*.5f)/640.f-1.f;p.y=1.f-(12.f+y*.5f)/360.f;}
+ return v;
+}
 inline std::vector<Vertex> Geometry(){
  std::vector<Vertex> v;v.reserve(60000);
  Rect(v,195,60,890,600,{.025f,.035f,.06f,1});

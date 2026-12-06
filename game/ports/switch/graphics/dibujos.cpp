@@ -16,6 +16,7 @@
 REXCVAR_DECLARE(int32_t, deko_volcar_pasos);
 #include "render_capture.inc"
 #include "material_capture.inc"
+#include "capture_mesh.inc"
 #include "npc_inputs.inc"
 #include "cpu_draw_cache.inc"
 #include "npc_auto_capture.inc"
@@ -1315,6 +1316,17 @@ bool RenderDk::Dibujar(const PeticionDibujo& p) {
     return true;
   }
   if(ufc3::gpu::overlay::SkipEdges(p.vs->numero))return true;
+  if(volcando_captura_){
+    if(object_capture_!=unsigned(volcando_captura_)){
+      object_capture_=unsigned(volcando_captura_);object_draw_=0;object_scene_=nullptr;object_scene_saved_=false;
+      ufc3::gpu::capture::meshes.Begin((rex::filesystem::GetExecutableFolder()/ufc3::gpu::capture::SessionFolder()).string(),object_capture_);
+    }
+    const unsigned vs=p.vs->numero;
+    if(object_scene_ && !object_scene_saved_ && (vs==443||vs==490||vs==534)){
+      TerminarPase();VolcarPaso(*object_scene_,0xFFFFFFFEu,true);OlvidarEstado();object_scene_saved_=true;
+      volcado_dibujos_.push_back("  stage PRE_UI: image base FFFFFFFE; models before the interface");
+    }
+  }
   const bool measured=ufc3::gpu::profiling::Detailed(trabajo_);
   const uint64_t inicio_ns = measured?deko::AhoraNs():0;
   const uint64_t espera_inicio_ns = nucleo_.NsEsperandoValla();  // waits for the GPU are not recording time
@@ -1670,7 +1682,7 @@ bool RenderDk::Dibujar(const PeticionDibujo& p) {
   }
   const unsigned npc_capture_id=volcando_captura_?unsigned(volcando_captura_):auto_npc_id;
   if(npc_capture_id && ps && ps->numero==238){
-    const auto folder=rex::filesystem::GetExecutableFolder()/"capturas-0.138";
+    const auto folder=rex::filesystem::GetExecutableFolder()/ufc3::gpu::capture::SessionFolder();
     std::array<ufc3::gpu::npc_capture::VertexHead,16> heads{};
     for(size_t b=0;b<entrada->enlaces.size();++b){
       const auto& packed=packed_sources[b];const auto& source=origenes[b];const auto& binding=entrada->enlaces[b];
@@ -2910,6 +2922,33 @@ bool RenderDk::Dibujar(const PeticionDibujo& p) {
           ps ? ps->numero : 9999u, p.vs ? p.vs->numero : 9999u, g_.pase_ancho, g_.pase_alto, viewport[0], viewport[1],
           viewport[2], viewport[3], uint32_t(primitiva), elementos, r[gr::XE_GPU_REG_RB_BLENDCONTROL0],
           r[gr::XE_GPU_REG_RB_COLORCONTROL], Flotante(r[gr::XE_GPU_REG_RB_ALPHA_REF]), mascaras, control_profundidad);
+      const unsigned object_id=++object_draw_;
+      linea+=fmt::format(" draw={} clip={},{},{}x{} raw_scissor={:08X},{:08X} window={:08X} surface={:08X} ndc={:.6g},{:.6g},{:.6g},{:.6g}",
+        object_id,tijera.x,tijera.y,tijera.width,tijera.height,r[gr::XE_GPU_REG_PA_SC_WINDOW_SCISSOR_TL],
+        r[gr::XE_GPU_REG_PA_SC_WINDOW_SCISSOR_BR],r[gr::XE_GPU_REG_PA_SC_WINDOW_OFFSET],r[gr::XE_GPU_REG_RB_SURFACE_INFO],ndc[0],ndc[1],ndc[2],ndc[3]);
+      if((control_profundidad&2u) && !destino_sombras && p.vs->numero!=443 && p.vs->numero!=490 && p.vs->numero!=534 && viewport[2]>=900 && std::abs(viewport[3])>=500){
+        const auto directory=rex::filesystem::GetExecutableFolder()/ufc3::gpu::capture::SessionFolder();
+        std::vector<uint32_t> meta={object_id,uint32_t(p.vs->numero),ps?uint32_t(ps->numero):~0u,uint32_t(primitiva),elementos,vmin,vmax,
+          uint32_t(con_indices),uint32_t(indices32),uint32_t(indices_orden),uint32_t(reinicio),indice_reinicio,uint32_t(desplazamiento),uint32_t(entrada->enlaces.size()),entrada->n_atributos};
+        std::vector<ufc3::gpu::capture::Chunk> chunks={
+          {1,r+kRegConstantesVs,4096},{2,r+kRegConstantesPs,4096},{3,r+kRegFetch,192*4},{4,r+kRegBooleanos,40*4},
+          {5,p.vs_microcodigo.data(),uint32_t(p.vs_microcodigo.size_bytes())},{6,r+0x2000,0x400*4},
+          {7,entrada->atributos.data(),uint32_t(entrada->n_atributos*sizeof(entrada->atributos[0]))},
+          {9,viewport,sizeof(viewport)},{10,ndc,sizeof(ndc)},{11,&tijera,sizeof(tijera)}};
+        if(con_indices)chunks.push_back({8,indices_datos,n_indices*(indices32?4u:2u)});
+        for(size_t b=0;b<entrada->enlaces.size();++b){
+          const auto& pack=packed_sources[b];const auto& raw=origenes[b];const auto& binding=entrada->enlaces[b];
+          const uint8_t* data=pack.data?pack.data:raw.datos;
+          const uint32_t bytes=pack.data?pack.Bytes():raw.bytes;
+          meta.insert(meta.end(),{binding.ranura,binding.zancada,pack.data?pack.endian:uint32_t(raw.orden),uint32_t(bool(pack.data)),
+            pack.sign,pack.integer,pack.count,uint32_t(uintptr_t(data)-uintptr_t(memoria_->TranslatePhysical(0)))});
+          chunks.push_back({uint32_t(0x100+b),data,bytes});
+        }
+        uint64_t offset=0;
+        if(ufc3::gpu::capture::meshes.Save(directory.string(),unsigned(volcando_captura_),meta,chunks,offset))
+          linea+=fmt::format(" object_archive=objetos_c{}.bin offset={}",volcando_captura_,offset);
+        else linea+=" object_archive=OMITTED_OR_FAILED";
+      }
       if (ps) {
         for (const SamplerShader& sampler : ps->samplers) {
           if (sampler.registro < 16) {
@@ -3065,6 +3104,9 @@ bool RenderDk::Dibujar(const PeticionDibujo& p) {
       RestaurarEstencil(*imagenes_pase_[0], *z, rect);
     }
   }
+  if(volcando_captura_ && (con_indices?n_indices:cuenta)>6 && p.vs->numero!=443 && p.vs->numero!=490 && p.vs->numero!=534 &&
+     (control_profundidad&2u) && !destino_sombras && !ms_activo_ &&
+     viewport[2]>=900 && std::abs(viewport[3])>=500 && imagenes_pase_[0])object_scene_=imagenes_pase_[0];
   ++dibujados_;
   cortar_etapa(5);
   const uint64_t record_ns=measured?deko::AhoraNs()-inicio_ns-(nucleo_.NsEsperandoValla()-espera_inicio_ns):0;

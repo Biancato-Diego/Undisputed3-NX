@@ -14,6 +14,7 @@
 #include "fsr_rcas_source.inc"
 #include "resolve_clear.inc"
 #include "render_capture.inc"
+#include "capture_mesh.inc"
 extern "C" void Ufc3RequestFightSample();
 #include "capture_file.inc"
 #include <rex/filesystem.h>
@@ -1278,12 +1279,14 @@ void RenderDk::EscribirPasos() {
     dkMemBlockFlushCpuCache(bloque_pasos_, p.offset, kBytes);
     const uint8_t* rgba = static_cast<const uint8_t*>(dkMemBlockGetCpuAddr(bloque_pasos_)) + p.offset;
     const std::filesystem::path ruta =
-        rex::filesystem::GetExecutableFolder() / "capturas-0.138" /
-        fmt::format("paso_c{}_{:02}_{:08X}_{}x{}.ppm", p.captura, p.numero, p.base, p.ancho, p.alto);
+        rex::filesystem::GetExecutableFolder() / ufc3::gpu::capture::SessionFolder() /
+        (p.base==0xFFFFFFFEu ? fmt::format("antes_interface_c{}.ppm",p.captura) :
+          fmt::format("paso_c{}_{:02}_{:08X}_{}x{}.ppm", p.captura, p.numero, p.base, p.ancho, p.alto));
     int file_error=0;
     if(ufc3::gpu::capture::WritePpm(ruta.string().c_str(),rgba,kPasoAncho,kPasoAlto,file_error))
       REXLOG_INFO("[render-capture] saved and reopened {}",ruta.string());
-    else REXLOG_ERROR("[render-capture] file failed {} errno={}",ruta.string(),file_error);
+    else {ufc3::gpu::capture::Failed(unsigned(p.captura));REXLOG_ERROR("[render-capture] file failed {} errno={}",ruta.string(),file_error);}
+    if(pasos_.size()==1 && !volcando_captura_ && ufc3::gpu::capture::failed_capture.load()!=unsigned(p.captura))ufc3::gpu::capture::Saved(unsigned(p.captura));
     DestruirImagen(p.imagen);
     pasos_.erase(pasos_.begin() + i);
   }
@@ -3226,7 +3229,10 @@ bool RenderDk::Presentar(rex::ui::Presenter* presentador, const TexturaSwap& swa
       std::fprintf(stderr, "%s\n", linea.c_str());
     }
     std::fflush(stderr);
-    const auto trace_path=rex::filesystem::GetExecutableFolder()/"capturas-0.138"/
+    if(!ufc3::gpu::capture::meshes.Finish())ufc3::gpu::capture::Failed(unsigned(volcando_captura_));
+    volcado_dibujos_.push_back(fmt::format("  objects saved={} omitted={} bytes={} failed={}",ufc3::gpu::capture::meshes.records,
+      ufc3::gpu::capture::meshes.omitted,ufc3::gpu::capture::meshes.bytes,ufc3::gpu::capture::meshes.failed));
+    const auto trace_path=rex::filesystem::GetExecutableFolder()/ufc3::gpu::capture::SessionFolder()/
       fmt::format("draws_c{}.txt",volcando_captura_);
     if(FILE* trace=std::fopen(trace_path.string().c_str(),"wb")) {
       bool okay=true;
@@ -3234,19 +3240,19 @@ bool RenderDk::Presentar(rex::ui::Presenter* presentador, const TexturaSwap& swa
         if(std::fprintf(trace,"%s\n",line.c_str())<0)okay=false;
       if(std::fclose(trace)!=0)okay=false;
       if(okay) REXLOG_INFO("[render-capture] draw trace written {}",trace_path.string());
-      else REXLOG_ERROR("[render-capture] draw trace write failed {}",trace_path.string());
-    } else REXLOG_ERROR("[render-capture] draw trace open failed {} errno={}",trace_path.string(),errno);
+      else {ufc3::gpu::capture::Failed(unsigned(volcando_captura_));REXLOG_ERROR("[render-capture] draw trace write failed {}",trace_path.string());}
+    } else {ufc3::gpu::capture::Failed(unsigned(volcando_captura_));REXLOG_ERROR("[render-capture] draw trace open failed {} errno={}",trace_path.string(),errno);}
     REXLOG_INFO("[render-capture] frame {} queued readback total={} pending={}",
       volcando_captura_,pasos_usados_,pasos_.size());
     volcado_dibujos_.clear();
     volcando_captura_ = 0;
   }
-  if (const unsigned capture = ufc3::gpu::capture::Poll()) {
+  if (const unsigned capture = ufc3::gpu::capture::Poll(!volcando_captura_ && pasos_.empty())) {
     std::error_code error;
-    std::filesystem::create_directories(rex::filesystem::GetExecutableFolder() / "capturas-0.138", error);
+    std::filesystem::create_directories(rex::filesystem::GetExecutableFolder() / ufc3::gpu::capture::SessionFolder(), error);
     if (!error) {
       g_volcar_dibujos_captura.store(int32_t(capture), std::memory_order_relaxed);
-      REXLOG_INFO("[render-capture] queued single frame {}/4; intermediate pixels in capturas",capture);
+      REXLOG_INFO("[render-capture] queued single frame {}; manual captures have no four-frame limit",capture);
     } else REXLOG_WARN("[render-capture] cannot create capture folder: {}",error.message());
   }
   if (const int32_t pedida = g_volcar_dibujos_captura.exchange(0, std::memory_order_relaxed)) {
@@ -3978,7 +3984,7 @@ void RenderDk::PerfilAlCambiarDeFotograma() {
 }
 
 void RenderDk::InformeDelPerfil() {
-  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0138.txt","ab");
+  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0139.txt","ab");
   auto detail_log=[&](auto format,auto&&...args){
     const auto line=fmt::format(fmt::runtime(format),std::forward<decltype(args)>(args)...);
     REXLOG_INFO("{}",line);

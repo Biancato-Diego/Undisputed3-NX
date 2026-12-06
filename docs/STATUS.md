@@ -1,3 +1,7 @@
+# Current diagnostic update: 0.139
+
+Manual capture admission, session isolation, status feedback, object geometry archives and pre-UI snapshots have been added. The existing FPS counter is preserved. No confirmed fix for selection leg clipping, the submission minigame or the mat object is claimed. See [CAPTURES-0.139.md](CAPTURES-0.139.md).
+
 Selection animation update: lower-leg/foot clipping is visible in the supplied C1/C2 frames and remains unresolved. Its cause is not verified; see [BUGFIXES-0.138.md](BUGFIXES-0.138.md).
 
 # 0.138 update

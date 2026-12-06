@@ -43,6 +43,9 @@ headers.update((GPU/'overlay_state.inc').read_bytes())
 headers.update((GPU/'video_config.inc').read_bytes())
 headers.update((GPU/'display_interval.inc').read_bytes())
 for path in sorted(GPU.rglob('*.h')): headers.update(path.read_bytes())
+for path in sorted(GPU.rglob('*.inc')):
+    headers.update(path.relative_to(GPU).as_posix().encode() + b'\0')
+    headers.update(path.read_bytes())
 def compile_one(source):
     obj = OUT / (source.stem + '.o')
     log = obj.with_suffix('.log')
