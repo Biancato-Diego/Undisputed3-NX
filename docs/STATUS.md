@@ -1,3 +1,5 @@
+Selection animation update: lower-leg/foot clipping is visible in the supplied C1/C2 frames and remains unresolved. Its cause is not verified; see [BUGFIXES-0.138.md](BUGFIXES-0.138.md).
+
 # 0.138 update
 
 The 0.138 runtime adds guest-mirrored resolve retirement and storage-format checks for texture address reuse. The reported fatal allocation and captured ring-card albedo collision have corresponding host regressions. Console confirmation is pending; submission UI scaling and the mat object remain unresolved. See [BUGFIXES-0.138.md](BUGFIXES-0.138.md).

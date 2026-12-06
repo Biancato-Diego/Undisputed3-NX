@@ -2639,7 +2639,8 @@
     "download_guide": "docs/DOWNLOADS.md",
     "checksums": "SHA-256 of published Git blob bytes",
     "console_performance_0137_verified": false,
-    "console_performance_0138_verified": false
+    "console_performance_0138_verified": false,
+    "selection_lower_leg_clipping_hardware_fixed": false
   },
   "publication_files": [
     {
@@ -3192,7 +3193,7 @@
     },
     {
       "file": "docs/BUGFIXES-0.138.md",
-      "sha256": "c87cdc46c739a234dcb7e22c06e476c9d0b9fb0aa0f8072200a8af552bbf8df4"
+      "sha256": "f19279195fc954ac9ffc2ea8216a8970797a9322b619aa1bd82802d3199404d6"
     },
     {
       "file": "docs/BUILD.md",
@@ -3216,7 +3217,7 @@
     },
     {
       "file": "docs/STATUS.md",
-      "sha256": "feba6b521c655376ac72312d52136dc6336807b292121a413e09568a06f679c7"
+      "sha256": "18639896df581079c9593e56f3875ea331b53110ee2d687e48fe401099f579bd"
     },
     {
       "file": "external/fidelityfx-fsr/ffx_a.h",
@@ -4132,7 +4133,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "393ebbcf54d66cccc7354e59013bdd6f47370b0cc250530b17bc1ff77561832a"
+      "sha256": "706eb06ff0cca3198b243ab859198a9e37085a93356c61eca5553fd661ffa9b3"
     },
     {
       "file": "regenerate.py",

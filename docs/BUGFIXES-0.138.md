@@ -16,6 +16,8 @@ Fetch lookup now requires compatible storage formats, including the supported un
 
 ## Remaining problems
 
+**Fighter selection:** the tester identified missing lower legs/feet during the selection animation in captures C1/C2. C1 shows both models ending at a horizontal boundary above the footer; the models extend farther down in C2. The cause is not yet verified, and 0.138 does not contain a targeted fix for this defect. It is tracked separately from submission UI scaling.
+
 The submission minigame's scale, raised/red/white mat object, and reported presentation/background scaling remain unresolved. Captures c1/c2 show fighter selection and c3/c4 show the ring-card woman. They do not show the submission minigame open. Capture it while visible with **ZL + ZR + Plus + X**, and preserve the complete `capturas-0.138` directory. An ordinary screenshot alone cannot identify its draw/material state.
 
 The latest pre-crash normal ten-second report was 37.1 FPS with 22.15 ms of GPU work per frame. This is an interval, not a whole-fight average or a matched comparison to earlier clocks/settings. No 0.138 FPS, battery target or complete visual fix is claimed.

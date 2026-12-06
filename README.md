@@ -85,6 +85,8 @@ The patched runtime compiler prepares eligible variants in the background while 
 
 ## Known issues and testing gaps
 
+- Fighter-selection animations can cut off the lower legs/feet. This was identified in captures C1/C2 and has no confirmed fix in 0.138.
+
 - Combat remains below the intended 60 FPS rate and can feel slow. Walkouts, cutscenes, and victory sequences often run more smoothly.
 - Commentary can stutter. Fighter introductions and judges' announcements have sometimes stopped progressing until the scene was skipped.
 - One or more UFC ring-card character materials can show a green face and a dark or black body. This has been intermittent and is not conclusively fixed across all variants.
