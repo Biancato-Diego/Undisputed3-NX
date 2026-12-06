@@ -1,3 +1,4 @@
+#include "resolve_lifetime.inc"
 // nfsmw - deko3d renderer: the renderer backend (DestinosNativos) on deko3d. Switch only.
 //
 // One class, RenderDk, in three files:
@@ -280,8 +281,9 @@ class RenderDk final : public DestinosNativos {
   // The resolved texture at that address, if one exists and has content.
   const ImagenDk* TexturaResuelta(uint32_t direccion);
   // The one of that size when several were resolved to the address (resueltas_otras_), else as above.
-  const ImagenDk* TexturaResuelta(uint32_t direccion, uint32_t ancho, uint32_t alto);
+  const ImagenDk* TexturaResuelta(uint32_t direccion, uint32_t ancho, uint32_t alto, uint32_t formato);
   struct Resuelta {
+    ufc3::gpu::resolve::Lifetime lifetime;
     ImagenDk imagen;
     uint32_t formato_guest = 0;
     bool escrita = false;
@@ -575,6 +577,7 @@ class RenderDk final : public DestinosNativos {
   void LiberarDescriptoresDe(uint64_t serie);
   void EscribirDescriptorImagen(uint32_t ranura, const DkImageView& vista);
   void SoltarTexturasSiHaceFalta();
+  void SoltarResueltasReflejadas();
 
   deko::ProveedorDeko3d& proveedor_;
   deko::Compilador& compilador_;

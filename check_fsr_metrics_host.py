@@ -46,4 +46,4 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,text=True);assert not p.returncode,p.stdout+p.stderr
 p=subprocess.run([str(w/'test.exe')],capture_output=True,text=True);assert not p.returncode,p.stdout+p.stderr
 proof=dict(result='PASS',cases=int(p.stdout),production_timestamp_accounting_executed=True,all_three_fenced_slots=True,fsr_included_in_other_not_double_counted=True,unsampled_total_not_scaled=True,incomplete_or_backward_reports_guarded=True,source_sha256=hashlib.sha256((r/'game/ports/switch/graphics/destinos.cpp').read_bytes()).hexdigest(),hardware_cost_verified=False)
-(r/'reports/fsr-metrics-host-0.137.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))
+(r/'reports/fsr-metrics-host-0.138.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))

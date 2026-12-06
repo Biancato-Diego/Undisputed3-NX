@@ -128,7 +128,7 @@ uint32_t FlushContent(ContentManager* manager,const std::string& name) {
 namespace ufc3::nx {
 void BeginContentSelftest(unsigned worker) {
     std::lock_guard lock(storage_mutex);
-    probe_root="sdmc:/switch/ufc3/content-selftest-0.137/worker-"+std::to_string(worker);
+    probe_root="sdmc:/switch/ufc3/content-selftest-0.138/worker-"+std::to_string(worker);
     probe_manager=std::make_unique<rex::system::xam::ContentManager>(REX_KERNEL_STATE(),probe_root);
 }
 void EndContentSelftest() {std::lock_guard lock(storage_mutex);probe_manager.reset();probe_root.clear();}

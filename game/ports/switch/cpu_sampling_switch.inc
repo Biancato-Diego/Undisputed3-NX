@@ -23,11 +23,11 @@ inline void Run(void*) {
  }
  // Every inspected thread is already resumed before any file or log operation.
  const uint64_t module=reinterpret_cast<uintptr_t>(&_start);
- const char* path="sdmc:/switch/ufc3/cpu_fight_0137.txt";
+ const char* path="sdmc:/switch/ufc3/cpu_fight_0138.txt";
  bool written=false;
  if(FILE* f=std::fopen(path,"wb")){
   std::setvbuf(f,nullptr,_IOFBF,65536);
-  bool okay=std::fprintf(f,"UFC3 0.137 native CPU samples; module=%016llX; samples=%zu; wall_ticks=%llu; tick_hz=%llu\ntid pc_offset lr_offset cpu_ticks\n",(unsigned long long)module,count,(unsigned long long)(armGetSystemTick()-begin),(unsigned long long)armGetSystemTickFreq())>0;
+  bool okay=std::fprintf(f,"UFC3 0.138 native CPU samples; module=%016llX; samples=%zu; wall_ticks=%llu; tick_hz=%llu\ntid pc_offset lr_offset cpu_ticks\n",(unsigned long long)module,count,(unsigned long long)(armGetSystemTick()-begin),(unsigned long long)armGetSystemTickFreq())>0;
   for(size_t i=0;i<count;++i){const auto&s=samples[i];
    const auto pc=s.pc>=module?s.pc-module:UINT64_MAX;
    const auto lr=s.lr>=module?s.lr-module:UINT64_MAX;

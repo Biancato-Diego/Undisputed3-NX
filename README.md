@@ -8,7 +8,7 @@ Fighter selection and rendered fights are working. Performance, audiovisual corr
 
 ## Download and install
 
-**Already have the port installed?** Download the [0.137 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.137.0/Undisputed3-NX-0.137-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.137-update.zip`.
+**Already have the port installed?** Download the [0.138 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.138.0/Undisputed3-NX-0.138-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.138-update.zip`.
 
 Fully close the game, extract the ZIP, and merge its `switch` folder into the root of your SD card. Replace only `switch/ufc3/ufc3-runtime.nro`; keep your existing game data, shader libraries, saves, settings, and forwarder.
 
@@ -58,7 +58,16 @@ Recent heavy-scene samples put native GPU work around **21–23 ms**, with sampl
 
 Earlier handheld sessions reported roughly **8–10 W** under different clocks and conditions. A 5 W gameplay target has not been demonstrated. Lower resolution alone has not delivered the required performance improvement.
 
-## What changed in snapshot 0.137
+## What changed in snapshot 0.138
+
+This update addresses two concrete problems captured in the 0.137 console session:
+
+- **Fatal allocation failure:** image allocations reached 1,394 MB before deko3d failed while requesting another 32 MB block. Cold RGBA4 resolves can now retire only if every image write was mirrored to guest memory, the GPU completed that work, the image has been unused for over 120 frames, and no pending presentation or render target depends on it. Existing fence-delayed frees preserve in-flight resources. GPU-only images are retained.
+- **Wrong character material after address reuse:** the affected ring-card woman's BC3 albedo was 1024 × 1024 at an address still associated with an old 64 × 64 RGBA8 resolve. Texture fetches now require compatible storage formats; compressed textures use guest texture data rather than unrelated cached resolves. The captured albedo itself had normal skin colors. No recoloring workaround is used.
+
+The local build and **40 verification programs passed**, including 2,182 resolve-lifetime cases and 4,100 format-selection cases. **Two-fight stability and the character's appearance still need console confirmation.** No new FPS or battery improvement is claimed. The submission minigame, raised mat object, and presentation/background scaling remain open; the supplied internal frames captured fighter selection and the ring-card woman, not the submission minigame. [Investigation details](docs/BUGFIXES-0.138.md).
+
+## Previous FSR work: snapshot 0.137
 
 - EASU skips redundant outer gathers and filter arithmetic when its four central RGB samples are identical. AMD's final deringing clamp already fixes that output color; nonconstant footprints retain full EASU. Differential PC GPU tests include contrasting outer taps.
 - **FSR diagnostic → EASU** (without RCAS sharpening) can write directly to the output when final grading is disabled. This uses two passes instead of three and avoids an intermediate 720p image. **EASU+RCAS** keeps the full sharpening path. AA and gamma remain before upscaling.

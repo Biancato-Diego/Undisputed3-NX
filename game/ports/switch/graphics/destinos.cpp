@@ -5,6 +5,7 @@
 
 #include <rex/cvar.h>
 #include "resolve_cache.inc"
+#include "resolve_fetch.inc"
 #include "profile_sampling.inc"
 #include "tile_owner_fast.inc"
 #include "overlay_draw.inc"
@@ -1277,7 +1278,7 @@ void RenderDk::EscribirPasos() {
     dkMemBlockFlushCpuCache(bloque_pasos_, p.offset, kBytes);
     const uint8_t* rgba = static_cast<const uint8_t*>(dkMemBlockGetCpuAddr(bloque_pasos_)) + p.offset;
     const std::filesystem::path ruta =
-        rex::filesystem::GetExecutableFolder() / "capturas-0.137" /
+        rex::filesystem::GetExecutableFolder() / "capturas-0.138" /
         fmt::format("paso_c{}_{:02}_{:08X}_{}x{}.ppm", p.captura, p.numero, p.base, p.ancho, p.alto);
     int file_error=0;
     if(ufc3::gpu::capture::WritePpm(ruta.string().c_str(),rgba,kPasoAncho,kPasoAlto,file_error))
@@ -1607,6 +1608,7 @@ RenderDk::Resuelta* RenderDk::BandaDe(uint32_t& base, uint32_t ancho, uint32_t a
     if (d % fila_baldosas == 0 && (d / fila_baldosas) * 32 + alto_destino == r.imagen.alto) {
       filas = uint32_t(d / fila_baldosas) * 32;
       base = b;
+      r.lifetime.used_frame=fotograma_;
       ++bandas_resueltas_;
       return &r;
     }
@@ -1634,6 +1636,7 @@ RenderDk::Resuelta* RenderDk::ObtenerResuelta(uint32_t base, uint32_t ancho, uin
       }
       r.formato_guest = formato;
       r.imagen.intercambio_rb = intercambio_rb;
+      r.lifetime.used_frame=fotograma_;
       return &r;
     }
     // Another size or format at the same address: the current one is kept aside (resueltas_otras_), and one of the
@@ -1664,6 +1667,7 @@ RenderDk::Resuelta* RenderDk::ObtenerResuelta(uint32_t base, uint32_t ancho, uin
       de_vuelta.formato_guest = formato;
       de_vuelta.imagen.intercambio_rb = intercambio_rb;
       ++generacion_texturas_;  // that address is sampled from this one again
+      de_vuelta.lifetime.used_frame=fotograma_;
       return &de_vuelta;
     }
   }
@@ -1677,6 +1681,7 @@ RenderDk::Resuelta* RenderDk::ObtenerResuelta(uint32_t base, uint32_t ancho, uin
     Rechazar(10, "no se pudo crear una textura resuelta");
     return nullptr;
   }
+  r.lifetime.used_frame=fotograma_;
   r.formato_guest = formato;
   r.imagen.intercambio_rb = intercambio_rb;
   REXLOG_INFO("[deko3d] textura resuelta en {:08X}, {}x{}, formato {}{}", base, ancho, alto, formato,
@@ -1702,11 +1707,15 @@ const ImagenDk* RenderDk::TexturaResuelta(uint32_t direccion) {
   if (it == resueltas_.end() || !it->second.escrita) {
     return nullptr;
   }
+  it->second.lifetime.used_frame=fotograma_;
   return &it->second.imagen;
 }
 
-const ImagenDk* RenderDk::TexturaResuelta(uint32_t direccion, uint32_t ancho, uint32_t alto) {
+const ImagenDk* RenderDk::TexturaResuelta(uint32_t direccion, uint32_t ancho, uint32_t alto, uint32_t formato) {
+  if(!ufc3::gpu::resolve::Family(formato))return nullptr;
   const ImagenDk* actual = TexturaResuelta(direccion);
+  const auto current=resueltas_.find(direccion);
+  if(current!=resueltas_.end() && !ufc3::gpu::resolve::Compatible(formato,current->second.formato_guest))actual=nullptr;
   if (resueltas_otras_.empty() || (actual && actual->ancho == ancho && actual->alto == alto)) {
     return actual;
   }
@@ -1720,8 +1729,9 @@ const ImagenDk* RenderDk::TexturaResuelta(uint32_t direccion, uint32_t ancho, ui
   if (actual) {
     considerar(*actual);
   }
-  for (const auto& [clave, r] : resueltas_otras_) {
-    if (uint32_t(clave) == direccion && r.escrita && r.imagen.formato != DkImageFormat_Z24S8) {
+  for (auto& [clave, r] : resueltas_otras_) {
+    if (uint32_t(clave) == direccion && r.escrita && r.imagen.formato != DkImageFormat_Z24S8 && ufc3::gpu::resolve::Compatible(formato,r.formato_guest)) {
+      r.lifetime.used_frame=fotograma_;
       considerar(r.imagen);
     }
   }
@@ -2650,6 +2660,11 @@ void RenderDk::LeerResuelta(const RegistrosCopia& reg, const ImagenDk& imagen, i
   }
   l.pendientes.push_back({offset, reg.rb_copy_dest_base, x0, y0, ancho, alto, reg.rb_copy_dest_pitch & 0x3FFF,
                           (reg.rb_copy_dest_pitch >> 16) & 0x3FFF, reg.rb_copy_dest_info, bytes_texel});
+  if(((reg.rb_copy_dest_info>>7)&63)==15) {
+    for(auto& [base,r]:resueltas_) if(&r.imagen==&imagen) {
+      r.lifetime.Readback(imagen.version,trabajo_);break;
+    }
+  }
   if (lecturas_hechas_++ == 0) {
     REXLOG_INFO("[deko3d] lectura de vuelta de texturas resueltas de hasta {} texels (la primera: {:08X}, {}x{})",
                 maximo, reg.rb_copy_dest_base, ancho, alto);
@@ -3211,7 +3226,7 @@ bool RenderDk::Presentar(rex::ui::Presenter* presentador, const TexturaSwap& swa
       std::fprintf(stderr, "%s\n", linea.c_str());
     }
     std::fflush(stderr);
-    const auto trace_path=rex::filesystem::GetExecutableFolder()/"capturas-0.137"/
+    const auto trace_path=rex::filesystem::GetExecutableFolder()/"capturas-0.138"/
       fmt::format("draws_c{}.txt",volcando_captura_);
     if(FILE* trace=std::fopen(trace_path.string().c_str(),"wb")) {
       bool okay=true;
@@ -3228,7 +3243,7 @@ bool RenderDk::Presentar(rex::ui::Presenter* presentador, const TexturaSwap& swa
   }
   if (const unsigned capture = ufc3::gpu::capture::Poll()) {
     std::error_code error;
-    std::filesystem::create_directories(rex::filesystem::GetExecutableFolder() / "capturas-0.137", error);
+    std::filesystem::create_directories(rex::filesystem::GetExecutableFolder() / "capturas-0.138", error);
     if (!error) {
       g_volcar_dibujos_captura.store(int32_t(capture), std::memory_order_relaxed);
       REXLOG_INFO("[render-capture] queued single frame {}/4; intermediate pixels in capturas",capture);
@@ -3264,9 +3279,43 @@ bool RenderDk::Presentar(rex::ui::Presenter* presentador, const TexturaSwap& swa
   EscribirLecturasTerminadas();
   CerrarFotogramaDeLaGuardiaDelCielo();
   SoltarTexturasSiHaceFalta();
+  SoltarResueltasReflejadas();
   GuardarCacheSiHaceFalta(false);
   InformePeriodico();
   return pintado;
+}
+
+void RenderDk::SoltarResueltasReflejadas() {
+  uint64_t bytes=0;
+  for(const auto& [base,r]:resueltas_) if(r.formato_guest==15)bytes+=r.imagen.memoria.bytes;
+  for(const auto& [key,r]:resueltas_otras_) if(r.formato_guest==15)bytes+=r.imagen.memoria.bytes;
+  if(bytes<=(192ull<<20))return;
+  uint64_t retired=0,saved=0;
+  auto collect=[&](auto& cache) {
+    for(auto it=cache.begin();it!=cache.end() && bytes>(128ull<<20);) {
+      auto& r=it->second;
+      const uint32_t base=uint32_t(it->first);
+      bool pinned=frontal_.pendiente && frontal_.resuelta==&r;
+      for(const auto& [key,target]:destinos_)
+        pinned=pinned||(target.contenido_invalido && target.resuelta_base==base);
+      const bool done=r.lifetime.mirrored_work && nucleo_.TrabajoTerminado(r.lifetime.mirrored_work);
+      if(r.lifetime.Retirable(r.formato_guest,r.imagen.version,fotograma_,done,pinned)) {
+        const auto size=r.imagen.memoria.bytes;
+        DestruirImagen(r.imagen); // existing slot-fence deferred free; no GPU wait
+        it=cache.erase(it);bytes-=size;saved+=size;++retired;
+      } else ++it;
+    }
+  };
+  collect(resueltas_otras_);collect(resueltas_);
+  if(retired) {
+    ++generacion_texturas_;texture_bindings_.Clear();
+    // A CPU texture with the same address may predate the resolved image.
+    // Force its next real lookup to hash the current guest bytes in full.
+    for(auto& [key,t]:texturas_) {
+      t.fotograma=UINT64_MAX;t.siguiente=0;t.intervalo=1;t.muestra_valida=false;
+    }
+    REXLOG_INFO("[resolve-lifetime] retired={} GPU-MB={} retained-packed-MB={}; every write guest-mirrored, completed, unused120frames",retired,saved>>20,bytes>>20);
+  }
 }
 
 // ---- Real 4x MSAA (rex/x360/deko/render.h)
@@ -3929,7 +3978,7 @@ void RenderDk::PerfilAlCambiarDeFotograma() {
 }
 
 void RenderDk::InformeDelPerfil() {
-  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0137.txt","ab");
+  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0138.txt","ab");
   auto detail_log=[&](auto format,auto&&...args){
     const auto line=fmt::format(fmt::runtime(format),std::forward<decltype(args)>(args)...);
     REXLOG_INFO("{}",line);

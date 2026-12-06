@@ -13,11 +13,13 @@ cpp.write_text('''#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include "packed_color.inc"
 ''' + tile + '''
 constexpr uint32_t kMemoriaFisica=0x40000;
 struct Copy {uint32_t info,base,x0,y0,pitch,alto_destino,ancho,alto;};
 void production(Copy p,const uint8_t* datos,uint8_t* fisica,uint32_t orden){
   uint32_t lecturas_escritas_=0;
+  const bool intercambio=false;
   for(unsigned invocation=0;invocation<1;++invocation){
 ''' + body + '''
   }
@@ -50,7 +52,7 @@ int main(){
   std::printf("%u\\n",cases);
 }
 ''',encoding='utf-8')
-cmd=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20','/O2','/EHsc',str(cpp),'/Fe:'+str(exe)]
+cmd=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20','/O2','/EHsc','/I'+str(root/'game/ports/switch/graphics'),str(cpp),'/Fe:'+str(exe)]
 batch=work/'build.cmd';batch.write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(cmd)+'\n')
 p=subprocess.run(['cmd.exe','/d','/c',str(batch)],capture_output=True,text=True);assert not p.returncode,p.stdout+p.stderr
 cases=int(subprocess.check_output([str(exe)],text=True));assert cases==288

@@ -9,7 +9,7 @@ def draws(t):
   }
   const unsigned npc_capture_id=volcando_captura_?unsigned(volcando_captura_):auto_npc_id;
   if(npc_capture_id && ps && ps->numero==238){
-    const auto folder=rex::filesystem::GetExecutableFolder()/"capturas-0.137";
+    const auto folder=rex::filesystem::GetExecutableFolder()/"capturas-0.138";
     std::array<ufc3::gpu::npc_capture::VertexHead,16> heads{};
     for(size_t b=0;b<entrada->enlaces.size();++b){
       const auto& packed=packed_sources[b];const auto& source=origenes[b];const auto& binding=entrada->enlaces[b];

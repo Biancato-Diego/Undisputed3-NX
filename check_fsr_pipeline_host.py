@@ -108,4 +108,4 @@ p=subprocess.run([str(w/'test.exe')],capture_output=True,text=True);assert p.ret
 report=dict(result='PASS',cases=int(p.stdout),entire_production_output_function_executed=True,deko_device_boundary_modeled=True,
  aa_optional=True,rcas_fused_final=True,full_fsr_passes=3,easu_only_direct_passes=2,grading_preserved=True, aa_before_easu=True,gamma_applied_once=True,native_bypass=True,allocation_and_shader_failures_fall_back=True,
  source_sha256=hashlib.sha256(body.encode()).hexdigest(),hardware_fps_verified=False)
-(root/'reports/fsr-pipeline-host-0.137.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+(root/'reports/fsr-pipeline-host-0.138.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

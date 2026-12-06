@@ -3,9 +3,9 @@
 ## I already have a working installation
 
 1. Open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases).
-2. Open **Undisputed3-NX 0.137 — Runtime Update**.
+2. Open **Undisputed3-NX 0.138 — Runtime Update**.
 3. Expand **Assets** below the release notes.
-4. Download **Undisputed3-NX-0.137-update.zip**. This is the recommended update package.
+4. Download **Undisputed3-NX-0.138-update.zip**. This is the recommended update package.
 5. Fully close the game, back up the existing installation, and extract the downloaded ZIP.
 6. Copy its **switch** folder to the root of the SD card, agreeing to replace `switch/ufc3/ufc3-runtime.nro`.
 7. Keep the game directory, shader libraries, saves, caches, settings, and existing forwarder. Relaunch the game.
@@ -28,7 +28,7 @@ Once those prerequisites are available, follow [INSTALLATION.md](INSTALLATION.md
 
 ## Resumo em português
 
-**Já tem o port funcionando?** Abra **Releases → versão 0.137 → Assets** e baixe **Undisputed3-NX-0.137-update.zip**. Feche o jogo, extraia o ZIP e copie a pasta **switch** para a raiz do cartão, substituindo somente o NRO. Preserve dados do jogo, shaders, saves, configurações e atalho.
+**Já tem o port funcionando?** Abra **Releases → versão 0.138 → Assets** e baixe **Undisputed3-NX-0.138-update.zip**. Feche o jogo, extraia o ZIP e copie a pasta **switch** para a raiz do cartão, substituindo somente o NRO. Preserve dados do jogo, shaders, saves, configurações e atalho.
 
 **Quer instalar tudo do zero?** Ainda não há um pacote completo de primeira instalação publicado aqui. A atualização não contém o jogo original nem as bibliotecas de shaders necessárias. É preciso usar os dados da própria cópia compatível do jogo e preparar os demais requisitos descritos no guia de instalação.
 

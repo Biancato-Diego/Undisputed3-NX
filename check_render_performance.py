@@ -18,16 +18,17 @@ common='''#include <cstdint>
 #include <map>
 #include <tuple>
 #include "resolve_cache.inc"
+#include "resolve_lifetime.inc"
 enum DkImageFormat{DkImageFormat_RGBA8_Unorm=12,DkImageFormat_R8_Unorm=1,DkImageFormat_RG16_Unorm=38,DkImageFormat_RGBA16_Float=53,DkImageFormat_Z24S8=42};
 enum {DkImageType_2D=1,DkImageFlags_UsageRender=1,DkImageFlags_Usage2DEngine=2,DkImageFlags_HwCompression=4};
 #define REXCVAR_GET(x) true
 #define REXLOG_INFO(...) ((void)0)
 struct Base {
  struct Image{uint32_t ancho=0,alto=0;DkImageFormat formato{};bool intercambio_rb=false,viva=false;unsigned serie=0,content=0;};
- struct Resuelta{Image imagen;uint32_t formato_guest=0;bool escrita=false;};
+ struct Resuelta{ufc3::gpu::resolve::Lifetime lifetime;Image imagen;uint32_t formato_guest=0;bool escrita=false;};
  std::unordered_map<uint32_t,Resuelta> resueltas_;std::unordered_map<uint64_t,Resuelta> resueltas_otras_;
  struct {bool pendiente=false;Resuelta* resuelta=nullptr;} frontal_;
- unsigned created=0,destroyed=0,generacion_texturas_=1;
+ unsigned created=0,destroyed=0,generacion_texturas_=1;uint64_t fotograma_=0;
  static uint64_t ClaveOtra(uint32_t base,uint32_t w,uint32_t h,bool depth){return uint64_t(base)|(uint64_t(w&0x3FFF)<<32)|(uint64_t(h&0x3FFF)<<46)|(uint64_t(depth)<<60);}
  bool Rechazar(unsigned,const char*){return false;}
  bool CopiaFlotante(uint32_t f){return f==36;}

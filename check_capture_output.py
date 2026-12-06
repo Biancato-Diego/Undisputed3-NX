@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,json,hashlib
 ROOT=Path(__file__).resolve().parent
-gpu=ROOT/'game/ports/switch/graphics';work=ROOT/'build/capture-output-0.137';work.mkdir(exist_ok=True)
+gpu=ROOT/'game/ports/switch/graphics';work=ROOT/'build/capture-output-0.138';work.mkdir(exist_ok=True)
 run=['python','-X','utf8',str(ROOT/'prepare_switch_graphics.py')]
 subprocess.run(run,check=True,capture_output=True)
 before={n:hashlib.sha256((gpu/n).read_bytes()).hexdigest() for n in ['ufc3_gpu.cpp','destinos.cpp','dibujos.cpp']}
@@ -46,10 +46,10 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 batch=work/'build.cmd';batch.write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(args)+'\n')
 p=subprocess.run(['cmd.exe','/d','/c',str(batch)],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 cases=int(subprocess.check_output([str(exe)],cwd=work,text=True));assert cases==104
-report=dict(result='PASS',version='0.137.0',cases=cases,production_writer_used=True,
+report=dict(result='PASS',version='0.138.0',cases=cases,production_writer_used=True,
  actual_ppm_pixels_reopened_and_compared=288*160,invalid_sizes_and_null_rejected=True,
  missing_directory_and_discarded_device_output_rejected=True,regeneration_idempotent=True,
  old_activation_absent_in_frozen_0_76=True,activation_before_renderer_creation=True,
  capture_schedule_bounded_per_frame=True,writer_sha256=hashlib.sha256((gpu/'capture_file.inc').read_bytes()).hexdigest(),
  regenerated_graphics_sha256=before,switch_gpu_readback_verified=False)
-(ROOT/'reports/capture-output-host-0.137.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+(ROOT/'reports/capture-output-host-0.138.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

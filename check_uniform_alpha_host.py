@@ -65,4 +65,4 @@ assert 'std::weak_ptr<Bandeja> mailbox=bandeja_' in draw
 assert 'control_profundidad =' not in body and 'kVarianteZTemprana' not in body
 paths=['prepare_uniform_alpha.py','compile_uniform_alpha.py','game/ports/switch/graphics/uniform_alpha.inc','game/ports/switch/graphics/uniform_alpha_programs.inc','game/ports/switch/graphics/dibujos.cpp']
 report=dict(result='PASS',checks=int(p.stdout),materials=len(rows),production_specialization_block_executed=True,nonuniform_and_unknown_preserved=True,exceptional_operands_fall_back=True,depth_stencil_state_unchanged=True,patched_runtime_compiler=True,original_fallback_until_ready=True,sources={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest()for n in paths},hardware_gain_verified=False)
-(ROOT/'reports/uniform-alpha-host-0.137.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+(ROOT/'reports/uniform-alpha-host-0.138.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

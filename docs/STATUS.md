@@ -1,3 +1,7 @@
+# 0.138 update
+
+The 0.138 runtime adds guest-mirrored resolve retirement and storage-format checks for texture address reuse. The reported fatal allocation and captured ring-card albedo collision have corresponding host regressions. Console confirmation is pending; submission UI scaling and the mat object remain unresolved. See [BUGFIXES-0.138.md](BUGFIXES-0.138.md).
+
 # Snapshot 0.137 status
 
 ## Architecture
