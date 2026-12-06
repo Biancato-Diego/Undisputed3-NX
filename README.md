@@ -8,7 +8,7 @@ Fighter selection and rendered fights are working. Performance, audiovisual corr
 
 ## Download and install
 
-**Already have the port installed?** Download the [0.139 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.139.0/Undisputed3-NX-0.139-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.139-update.zip`.
+**Already have the port installed?** Download the [0.141 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.141.0/Undisputed3-NX-0.141-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.141-update.zip`.
 
 Fully close the game, extract the ZIP, and merge its `switch` folder into the root of your SD card. Replace only `switch/ufc3/ufc3-runtime.nro`; keep your existing game data, shader libraries, saves, settings, and forwarder.
 
@@ -43,7 +43,7 @@ CMake and TOML configure builds and recompilation; JSON records dependency and p
 
 ## Performance and test conditions
 
-Earlier reported combat results were approximately **35–41 FPS**. The newest 0.136 console log includes a **46.4 FPS ten-second interval**; it is not a whole-fight average. The tester used both native 720p and 540p with FSR 1; these observations are not a controlled, matched comparison of the two resolutions.
+Earlier reported combat results were approximately **35–41 FPS**. A 0.136 console log includes a **46.4 FPS ten-second interval**; it is not a whole-fight average. The tester used both native 720p and 540p with FSR 1; these observations are not a controlled, matched comparison of the two resolutions.
 
 | Test context | CPU | GPU | Memory | Result / purpose |
 | --- | ---: | ---: | ---: | --- |
@@ -58,45 +58,17 @@ Recent heavy-scene samples put native GPU work around **21–23 ms**, with sampl
 
 Earlier handheld sessions reported roughly **8–10 W** under different clocks and conditions. A 5 W gameplay target has not been demonstrated. Lower resolution alone has not delivered the required performance improvement.
 
-## What changed in snapshot 0.139
+## What changed in snapshot 0.141
 
-This is a **diagnostic capture update**, not a confirmed visual or performance fix.
+- Restore a common 720p coordinate basis for packed vector text and pixel sprites in 540p. The 0.140 captures showed text and backgrounds receiving different transforms, displacing labels throughout menus, loading screens, presentations and in-fight UI.
+- Remove the partial fighter-preview camera fit introduced in 0.140. It changed the animated 3D phase while other preview phases kept their original size. The original camera is restored; full lower-leg/foot framing remains open.
+- Retain the vertex texture fetch correction. The tester confirmed the raised object on the mat disappeared in 0.140. FSR 1, graphics preferences and the existing FPS HUD are retained.
 
-- Manual captures no longer silently stop after four uses. Requests wait until previous image readbacks drain; each launch uses its own session directory.
-- A short status message below the existing FPS HUD reports queued, recording, saved, or file error. The existing FPS counter and its setting are preserved.
-- Draw traces include draw IDs, effective scissor, raw window/scissor registers and viewport transforms. Main-view depth-tested geometry can be streamed into a bounded object archive with indices, vertex streams, constants and patched vertex microcode. Omitted records and failures are reported.
-- An additional `antes_interface_cN.ppm` image, when available, records the 3D scene before known UI draws. This helps distinguish selection-model clipping from an interface overlay.
-
-The writer/reader and manual-capture host regression passed 87 checks, including 20 captures in one process. Actual console capture behavior still needs validation. Lower-leg clipping during fighter selection, submission UI scaling, and the raised mat object remain unresolved. [Capture instructions and object format](docs/CAPTURES-0.139.md).
-
-## Previous stability work: snapshot 0.138
-
-This update addresses two concrete problems captured in the 0.137 console session:
-
-- **Fatal allocation failure:** image allocations reached 1,394 MB before deko3d failed while requesting another 32 MB block. Cold RGBA4 resolves can now retire only if every image write was mirrored to guest memory, the GPU completed that work, the image has been unused for over 120 frames, and no pending presentation or render target depends on it. Existing fence-delayed frees preserve in-flight resources. GPU-only images are retained.
-- **Wrong character material after address reuse:** the affected ring-card woman's BC3 albedo was 1024 × 1024 at an address still associated with an old 64 × 64 RGBA8 resolve. Texture fetches now require compatible storage formats; compressed textures use guest texture data rather than unrelated cached resolves. The captured albedo itself had normal skin colors. No recoloring workaround is used.
-
-The local build and **40 verification programs passed**, including 2,182 resolve-lifetime cases and 4,100 format-selection cases. **Two-fight stability and the character's appearance still need console confirmation.** No new FPS or battery improvement is claimed. The submission minigame, raised mat object, and presentation/background scaling remain open; the supplied internal frames captured fighter selection and the ring-card woman, not the submission minigame. [Investigation details](docs/BUGFIXES-0.138.md).
-
-## Previous FSR work: snapshot 0.137
-
-- EASU skips redundant outer gathers and filter arithmetic when its four central RGB samples are identical. AMD's final deringing clamp already fixes that output color; nonconstant footprints retain full EASU. Differential PC GPU tests include contrasting outer taps.
-- **FSR diagnostic → EASU** (without RCAS sharpening) can write directly to the output when final grading is disabled. This uses two passes instead of three and avoids an intermediate 720p image. **EASU+RCAS** keeps the full sharpening path. AA and gamma remain before upscaling.
-- **3D Textures → Minimum** allows minimum mip 3, bounded by the mip levels actually supplied by the game. Eligible 3D color materials only; UI and images without the required mips preserve their original sampling.
-
-The newest 0.136 test included a **46.4 FPS** ten-second interval with **19.94 ms of GPU work per frame**, at approximately **2248 / 960 / 1900 MHz** CPU/GPU/memory shown by the screenshot overlay. This is an observed interval, not a whole-fight average. Sampled FSR stage medians were approximately **0.605 / 2.427 / 0.668 ms** for preparation/EASU/output; those stages are already included in total GPU time and must not be added again.
-
-**0.137 console performance is unmeasured.** The mat object, green/dark ring-card character materials, submission UI scaling, and presentation/background issues remain open. Ordinary Switch screenshots do not identify the affected draw or shader. [Details and comparison procedure](docs/PERFORMANCE-0.137.md).
-
-## Previous material work: snapshot 0.136
-
-This snapshot targets GPU material cost: 34 shaders with a uniform alpha-test operand can use an equivalent specialization when the comparison passes for the whole material. Depth/stencil state is preserved. Per-pixel transparency, failing tests, unknown shaders, and exceptional values retain the existing path.
-
-The patched runtime compiler prepares eligible variants in the background while the original shader remains available. One candidate was excluded because host image comparisons were inconsistent. The local development build and 38 verification programs passed; this is **not** a clean public checkout build validation, and the performance gain on Switch is still unmeasured. See [current status](docs/STATUS.md).
+The regression checks cover 202 captured packed-text draws, plus the original UI shader using the title's actual 720p caller coordinate basis. Console confirmation of this repair is pending. Stable ten-second windows in the preceding 0.140 test averaged **40.5 FPS** (38.8–41.2), with **20.22–21.34 ms GPU time**; this is not a whole-fight average. No new 0.141 FPS or battery gain is claimed. [Details](docs/BUGFIXES-0.141.md).
 
 ## Known issues and testing gaps
 
-- Fighter-selection animations can cut off the lower legs/feet. This was identified in captures C1/C2 and has no confirmed fix in 0.138.
+- Fighter-selection animations can cut off the lower legs/feet. The partial preview fit was removed in 0.141 after it caused a size change between preview phases; complete framing remains open.
 
 - Combat remains below the intended 60 FPS rate and can feel slow. Walkouts, cutscenes, and victory sequences often run more smoothly.
 - Commentary can stutter. Fighter introductions and judges' announcements have sometimes stopped progressing until the scene was skipped.

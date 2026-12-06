@@ -16,7 +16,7 @@ inline void Saved(unsigned n){saved_capture=n;in_progress=false;notice_until=Mil
 inline void Failed(unsigned n){failed_capture=n;in_progress=false;notice_until=Milliseconds()+10000;}
 inline bool Notice(){return manual_requested.load()||in_progress.load()||Milliseconds()<notice_until.load();}
 inline const std::string& SessionFolder(){
- static const std::string folder="capturas-0.139/sessao-"+std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count())+"-"+std::to_string(Milliseconds());
+ static const std::string folder="capturas-0.141/sessao-"+std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count())+"-"+std::to_string(Milliseconds());
  return folder;
 }
 inline bool armed = false;

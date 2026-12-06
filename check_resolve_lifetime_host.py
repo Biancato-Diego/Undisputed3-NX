@@ -72,4 +72,4 @@ batch=work/'build.cmd';batch.write_text('@echo off\ncd /d "%~dp0"\ncall "C:/Buil
 p=subprocess.run(['cmd.exe','/d','/c',str(batch)],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 cases=int(subprocess.check_output([str(exe)],text=True));assert cases==2182,cases
 result=dict(result='PASS',cases=cases,production_gc_executed=True,missing_readback_retained=True,in_flight_retained=True,recent_and_pinned_retained=True,guest_texture_recheck_forced=True,free_uses_existing_slot_fence=True,hardware_second_fight_verified=False,source_sha256=hashlib.sha256(body.encode()).hexdigest())
-(root/'reports/resolve-lifetime-host-0.139.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+(root/'reports/resolve-lifetime-host-0.141.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

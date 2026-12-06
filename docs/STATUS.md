@@ -1,3 +1,7 @@
+# Current update: 0.141
+
+This candidate repairs the 0.140 text/sprite coordinate mismatch and removes the partial preview-camera fit. The raised mat artifact was confirmed absent by the tester in 0.140; its vertex-texture correction is retained. See [BUGFIXES-0.141.md](BUGFIXES-0.141.md). Console validation of the interface repair is pending. Complete fighter-foot framing remains open.
+
 # Current diagnostic update: 0.139
 
 Manual capture admission, session isolation, status feedback, object geometry archives and pre-UI snapshots have been added. The existing FPS counter is preserved. No confirmed fix for selection leg clipping, the submission minigame or the mat object is claimed. See [CAPTURES-0.139.md](CAPTURES-0.139.md).

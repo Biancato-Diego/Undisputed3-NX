@@ -3984,7 +3984,7 @@ void RenderDk::PerfilAlCambiarDeFotograma() {
 }
 
 void RenderDk::InformeDelPerfil() {
-  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0139.txt","ab");
+  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0141.txt","ab");
   auto detail_log=[&](auto format,auto&&...args){
     const auto line=fmt::format(fmt::runtime(format),std::forward<decltype(args)>(args)...);
     REXLOG_INFO("{}",line);

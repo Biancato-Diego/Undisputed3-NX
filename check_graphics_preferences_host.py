@@ -40,5 +40,5 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 (w/'build.cmd').write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(args)+'\n')
 p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 out=subprocess.check_output([str(w/'test.exe')],cwd=w,text=True).strip();assert out.startswith('PASS'),out
-proof=dict(result='PASS',version='0.139.0',roundtrips=100,output=out,truncated_latest_falls_back=True,invalid_values_rejected=True,menu_close_persists=True,unchanged_settings_do_not_rewrite=True,normal_polling_does_not_save=True,sources={p:hashlib.sha256((r/p).read_bytes()).hexdigest()for p in ('game/ports/switch/graphics/graphics_preferences.inc','game/ports/switch/graphics/overlay_state.inc','game/ports/switch/title_input_switch.cpp')})
-(r/'reports/graphics-preferences-host-0.139.json').write_text(json.dumps(proof,indent=2));print(out)
+proof=dict(result='PASS',version='0.141.0',roundtrips=100,output=out,truncated_latest_falls_back=True,invalid_values_rejected=True,menu_close_persists=True,unchanged_settings_do_not_rewrite=True,normal_polling_does_not_save=True,sources={p:hashlib.sha256((r/p).read_bytes()).hexdigest()for p in ('game/ports/switch/graphics/graphics_preferences.inc','game/ports/switch/graphics/overlay_state.inc','game/ports/switch/title_input_switch.cpp')})
+(r/'reports/graphics-preferences-host-0.141.json').write_text(json.dumps(proof,indent=2));print(out)

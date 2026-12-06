@@ -1,8 +1,9 @@
 """Exercise actual manual admission and object archive writer/reader."""
 from pathlib import Path
-import subprocess,json,hashlib
+import subprocess,json,hashlib,argparse
 from analyze_captured_objects import read_archive
-r=Path(__file__).resolve().parent;w=r/'build/capture-objects-0139';w.mkdir(exist_ok=True)
+parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.141');version=parser.parse_args().version
+r=Path(__file__).resolve().parent;w=r/('build/capture-objects-'+version);w.mkdir(exist_ok=True)
 cpp=r'''
 #include "render_capture.inc"
 #include "capture_mesh.inc"
@@ -38,6 +39,7 @@ int main(){using namespace ufc3::gpu::capture;unsigned checks=0;
  std::printf("%u\n",checks);
 }
 '''
+cpp=cpp.replace('capturas-0.139/sessao-',f'capturas-{version}/sessao-')
 (w/'check.cpp').write_text(cpp)
 args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20','/O2','/EHsc','/I'+str(r/'game/ports/switch/graphics'),str(w/'check.cpp'),'/Fe:'+str(w/'check.exe')]
 (w/'build.cmd').write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(args)+'\n')
@@ -61,4 +63,4 @@ def function(text,name):
 old=(r/'build/startup-symbols-0.138/overlay_geometry.inc').read_text();new=(r/'game/ports/switch/graphics/overlay_geometry.inc').read_text()
 assert function(old,'inline const std::vector<Vertex>& FpsGeometry()')==function(new,'inline const std::vector<Vertex>& FpsGeometry()')
 result=dict(result='PASS',cases=cases,manual_captures_tested=20,request_retained_while_readback_busy=True,automatic_limit_still_four=True,session_folder=True,object_writer_and_reader_roundtrip=True,bounded_archive_mib=64,oversize_null_and_missing_directory_rejected=True,truncated_records_rejected=True,pre_ui_source_hook_present=True,raw_and_effective_scissor_recorded=True,hardware_capture_verified=False)
-(r/'reports/capture-objects-host-0.139.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+(r/f'reports/capture-objects-host-{version}.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

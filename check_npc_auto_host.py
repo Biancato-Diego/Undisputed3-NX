@@ -55,5 +55,5 @@ for mode in ['0','1']:
 src=(r/'game/ports/switch/graphics/dibujos.cpp').read_text()
 assert 'if(!volcando_captura_ && ps && ps->numero==238 && ufc3::gpu::npc_auto::Enabled())' in src
 assert src.index('npc_gate.Admit(')<src.index('npc_capture::Dump(')<src.index('  cortar_etapa(0);')
-report=dict(result='PASS',version='0.139.0',outputs=outputs,one_shot_file_consumed=True,max_automatic_variants=4,manual_ids_reserved=True,raw_texture_bytes_preserved=True,flag_required=True,normal_gameplay_gpu_commands_unchanged=True,skin_fixed=False,sources={name:hashlib.sha256((r/name).read_bytes()).hexdigest() for name in ['game/ports/switch/graphics/npc_auto_capture.inc','game/ports/switch/graphics/npc_inputs.inc','prepare_npc_inputs.py','game/ports/switch/graphics/dibujos.cpp']})
-(r/'reports/npc-auto-host-0.139.json').write_text(json.dumps(report,indent=2));print('\n'.join(outputs))
+report=dict(result='PASS',version='0.141.0',outputs=outputs,one_shot_file_consumed=True,max_automatic_variants=4,manual_ids_reserved=True,raw_texture_bytes_preserved=True,flag_required=True,normal_gameplay_gpu_commands_unchanged=True,skin_fixed=False,sources={name:hashlib.sha256((r/name).read_bytes()).hexdigest() for name in ['game/ports/switch/graphics/npc_auto_capture.inc','game/ports/switch/graphics/npc_inputs.inc','prepare_npc_inputs.py','game/ports/switch/graphics/dibujos.cpp']})
+(r/'reports/npc-auto-host-0.141.json').write_text(json.dumps(report,indent=2));print('\n'.join(outputs))

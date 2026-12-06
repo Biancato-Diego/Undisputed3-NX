@@ -1,5 +1,6 @@
 """Manual object geometry, effective clipping and an image before the UI."""
 from prepare_material_formats import once
+import re
 def header(t):
  return once(t,'  bool CrearShadersSalida();','''  unsigned object_capture_=0,object_draw_=0;
   const ImagenDk* object_scene_=nullptr;
@@ -57,7 +58,7 @@ def draws(t):
  return t
 def destinos(t):
  t=once(t,'#include "render_capture.inc"','#include "render_capture.inc"\n#include "capture_mesh.inc"')
- t=t.replace('"capturas-0.139"','ufc3::gpu::capture::SessionFolder()')
+ t=re.sub(r'"capturas-\d+\.\d+"','ufc3::gpu::capture::SessionFolder()',t)
  t=once(t,'ufc3::gpu::capture::Poll()', 'ufc3::gpu::capture::Poll(!volcando_captura_ && pasos_.empty())')
  t=once(t,'queued single frame {}/4; intermediate pixels in capturas','queued single frame {}; manual captures have no four-frame limit')
  t=once(t,'fmt::format("paso_c{}_{:02}_{:08X}_{}x{}.ppm", p.captura, p.numero, p.base, p.ancho, p.alto)',

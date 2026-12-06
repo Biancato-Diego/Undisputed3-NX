@@ -24,6 +24,7 @@ REXCVAR_DECLARE(int32_t, deko_volcar_pasos);
 #include <filesystem>
 #include "profile_sampling.inc"
 #include "ui_canvas.inc"
+#include "vertex_texture_fetch.inc"
 #include "uniform_alpha.inc"
 #include "performance_profile.inc"
 #include "texture_quality.inc"
@@ -1056,6 +1057,7 @@ static void PintarMagenta(std::string& glsl) {
 
 // Cache reflected vertex texture slots alongside InfoDe's shader metadata.
 static std::unordered_map<uint64_t,uint32_t> vertex_texture_masks;
+static std::unordered_map<uint64_t,std::array<uint8_t,32>> vertex_texture_fetches;
 RenderDk::InfoShader& RenderDk::InfoDe(const EntradaShader& entrada) {
   InfoShader& info = info_hot_.Get(&entrada,info_shaders_);
   if (!entrada.glsl.empty()) {
@@ -1065,7 +1067,7 @@ RenderDk::InfoShader& RenderDk::InfoDe(const EntradaShader& entrada) {
       info.mascara = deko::MascaraTraductor(entrada.vertices);
       const deko::GlslDeko g = deko::GlslDeTraductor(entrada.glsl, entrada.vertices, 0);
       info.interpoladores = entrada.vertices ? 0 : g.interpoladores;
-      if(entrada.vertices)vertex_texture_masks[info.huella]=g.texturas;
+      if(entrada.vertices){vertex_texture_masks[info.huella]=g.texturas;vertex_texture_fetches[info.huella]=ufc3::gpu::vertex_texture::Slots(entrada.microcodigo);}
     info.ubos = g.ubos;
       info.buffers = g.buffers;
       info.slots_vf = g.slots_vf;
@@ -1089,7 +1091,7 @@ RenderDk::InfoShader& RenderDk::InfoDe(const EntradaShader& entrada) {
     if (!entrada.vertices) {
       info.interpoladores = g.interpoladores;
     }
-    if(entrada.vertices)vertex_texture_masks[info.huella]=g.texturas;
+    if(entrada.vertices){vertex_texture_masks[info.huella]=g.texturas;vertex_texture_fetches[info.huella]=ufc3::gpu::vertex_texture::Slots(entrada.microcodigo);}
     info.ubos = g.ubos;
     info.buffers = g.buffers;
     info.slots_vf = g.slots_vf;
@@ -1901,7 +1903,8 @@ bool RenderDk::Dibujar(const PeticionDibujo& p) {
   for(const SamplerShader& sampler:p.vs->samplers) {
     const uint32_t slot=sampler.registro;
     if(slot>=32 || !(vertex_texture_masks.at(InfoDe(*p.vs).huella)&(1u<<slot)))continue;
-    const uint32_t* fetch=r+kRegFetch+slot*6;
+    const uint32_t fetch_slot=vertex_texture_fetches.at(InfoDe(*p.vs).huella)[slot];
+    const uint32_t* fetch=r+kRegFetch+fetch_slot*6;
     uint32_t width=0,height=0;bool point=false;uint64_t valid_until=0;
     const uint32_t image=PrepararTextura(fetch,sampler.tipo,width,height,point,valid_until);
     vertex_textures[slot]=dkMakeTextureHandle(image,SamplerDe(fetch,point));

@@ -3,7 +3,10 @@
 #include <cstring>
 namespace ufc3::gpu::ui_canvas {
 inline float Float(uint32_t word){float f;std::memcpy(&f,&word,4);return f;}
-// These title UI shaders use pixel coordinates and a literal720p projection.
+// Pixel-coordinate VS534/490 and packed VS443 share the title's 720p UI
+// coordinate basis. Packed encoding alone does not make its caller resolution
+// independent: the 0.140 console captures show text at 3/4 of its intended
+// position when only pixel quads receive the correction.
 // The540p screen query makes their incoming coordinates960x540. Correct only
 // the main UI viewport; world-space sprites, atlases and3D stay untouched.
 inline bool Correct(uint32_t vs,const uint32_t* constants,const float* viewport,float* ndc){

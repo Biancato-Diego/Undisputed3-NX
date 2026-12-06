@@ -1,7 +1,8 @@
 """Execute production timestamp admission, UI transform and exact shader cache."""
 from pathlib import Path
-import hashlib,json,subprocess
-r=Path(__file__).resolve().parent;w=r/'build/render-cost-0126';w.mkdir(exist_ok=True)
+import hashlib,json,subprocess,argparse
+parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.141');version=parser.parse_args().version
+r=Path(__file__).resolve().parent;w=r/('build/render-cost-'+version);w.mkdir(exist_ok=True)
 src=(r/'game/ports/switch/graphics/destinos.cpp').read_text()
 a=src.index('void RenderDk::MarcarGpu(');b=src.index('void RenderDk::LeerMarcasGpu(',a)
 method=src[a:b]
@@ -70,6 +71,6 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 (w/'build.cmd').write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(args)+'\n')
 p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 out=subprocess.check_output([str(w/'test.exe')],cwd=w,text=True).strip();assert out.startswith('PASS'),out
-report=dict(result='PASS',version='0.126.0',output=out,production_timestamp_admission_executed=True,original_gpu_fences_unchanged=True,hardware_performance_verified=False,ui_hardware_verified=False,
+report=dict(result='PASS',version=version+'.0',output=out,production_timestamp_admission_executed=True,original_gpu_fences_unchanged=True,hardware_performance_verified=False,ui_hardware_verified=False,
  sources={p:hashlib.sha256((r/p).read_bytes()).hexdigest() for p in ('game/ports/switch/graphics/profile_sampling.inc','game/ports/switch/graphics/ui_canvas.inc','game/ports/switch/graphics/shader_identification.inc','game/ports/switch/graphics/destinos.cpp','game/ports/switch/graphics/dibujos.cpp','game/ports/switch/graphics/ufc3_gpu.cpp')})
-(r/'reports/render-cost-host-0.126.json').write_text(json.dumps(report,indent=2));print(out)
+(r/f'reports/render-cost-host-{version}.json').write_text(json.dumps(report,indent=2));print(out)

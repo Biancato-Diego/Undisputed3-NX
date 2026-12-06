@@ -71,4 +71,4 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 p=subprocess.run(['cmd.exe','/d','/c',str(WORK/'build.cmd')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 p=subprocess.run([str(WORK/'test.exe')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 report=dict(result='PASS',checks=int(p.stdout),production_selection_and_callback_executed=True,original_while_pending_or_failed=True,enqueue_once=True,weak_lifetime_guard=True,magenta_and_other_variants_preserved=True,source_sha256=hashlib.sha256(body.encode()).hexdigest(),switch_performance_verified=False)
-(ROOT/'reports/uniform-alpha-async-host-0.139.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+(ROOT/'reports/uniform-alpha-async-host-0.141.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
