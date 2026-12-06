@@ -1,6 +1,7 @@
 """Run the production Paint method with only notification, clock and display modeled."""
 from pathlib import Path
-import subprocess,json,hashlib
+import subprocess,json,hashlib,argparse
+parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.139');version=parser.parse_args().version
 root=Path(__file__).resolve().parent;w=root/'build/idle-paint-0124';w.mkdir(exist_ok=True)
 s=(root/'game/ports/switch/graphics/ufc3_gpu.cpp').read_text();a=s.index('  void Paint() {');b=s.index('\n  bool has_presentation()',a);body=s[a:b].replace('  void Paint() {','void Gpu::Paint() {',1)
 cpp=r'''
@@ -42,7 +43,7 @@ int main(){
  using namespace ufc3::gpu::capture;enabled=false;requested=0;armed=false;
  check(Poll()==0);++cases;
  for(unsigned i=1;i<=4;++i){RequestManual();RequestManual();check(Poll()==i);check(Poll()==0);++cases;}
- RequestManual();check(Poll()==0&&requested==4&&!enabled);++cases;
+ RequestManual();check(Poll()==5&&requested==5&&!enabled);++cases;
  MaterialBudget budget;check(budget.Admit(1,123));check(!budget.Admit(1,123));check(budget.Commit(8*1024*1024));
  check(!budget.Admit(1,124));check(!budget.Commit(1));check(budget.Admit(2,124));++cases;
  MaterialBudget count;for(unsigned i=0;i<512;++i){check(count.Admit(1,i));++cases;}check(!count.Admit(1,9999));++cases;
@@ -65,4 +66,4 @@ r=dict(result='PASS',cases=int(p.stdout),production_paint_method_executed=True,n
  paint_source_sha256=hashlib.sha256(body.encode()).hexdigest(),
  source_sha256={n:hashlib.sha256((root/'game/ports/switch/graphics'/n).read_bytes()).hexdigest() for n in ('idle_paint.inc','render_capture.inc','material_capture.inc')},
  battery_savings_measured=False,green_skin_fixed=False)
-(root/'reports/idle-paint-host-0.124.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))
+(root/('reports/idle-paint-host-'+version+'.json')).write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))

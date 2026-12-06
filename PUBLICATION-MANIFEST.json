@@ -342,8 +342,8 @@
     },
     {
       "file": "check_idle_paint_host.py",
-      "source_sha256": "72c6b1104701cd14400489d61900de6b6d575b8a821c926d12a60d59d3ae3f18",
-      "sha256": "35b37dc325b159bd9b557328d068eeadc33394c268c61d184adb34d38db8c8f8",
+      "source_sha256": "cab9dcdfa7ccf0a17bec72a9c1a65c6af4d9ac92fb9a2f216025497e262698f9",
+      "sha256": "675bb84aac5839d375d12537d14042fcf692844b730500a06ad96c8503278462",
       "public_path_adjusted": false
     },
     {
