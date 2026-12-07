@@ -19,13 +19,15 @@ common='''#include <cstdint>
 #include <tuple>
 #include "resolve_cache.inc"
 #include "resolve_lifetime.inc"
+#include "resolve_band_index.inc"
 enum DkImageFormat{DkImageFormat_RGBA8_Unorm=12,DkImageFormat_R8_Unorm=1,DkImageFormat_RG16_Unorm=38,DkImageFormat_RGBA16_Float=53,DkImageFormat_Z24S8=42};
 enum {DkImageType_2D=1,DkImageFlags_UsageRender=1,DkImageFlags_Usage2DEngine=2,DkImageFlags_HwCompression=4};
 #define REXCVAR_GET(x) true
 #define REXLOG_INFO(...) ((void)0)
 struct Base {
- struct Image{uint32_t ancho=0,alto=0;DkImageFormat formato{};bool intercambio_rb=false,viva=false;unsigned serie=0,content=0;};
+ struct Image{uint32_t ancho=0,alto=0;DkImageFormat formato{};bool intercambio_rb=false,viva=false;unsigned serie=0,content=0;bool profundidad=false;};
  struct Resuelta{ufc3::gpu::resolve::Lifetime lifetime;Image imagen;uint32_t formato_guest=0;bool escrita=false;};
+ ufc3::gpu::resolve::BandIndex<Resuelta> band_index_;
  std::unordered_map<uint32_t,Resuelta> resueltas_;std::unordered_map<uint64_t,Resuelta> resueltas_otras_;
  struct {bool pendiente=false;Resuelta* resuelta=nullptr;} frontal_;
  unsigned created=0,destroyed=0,generacion_texturas_=1;uint64_t fotograma_=0;
@@ -53,7 +55,10 @@ cpp+='''int main(){
  // Cycle every supported host format and different dimensions at one address.
  Current mixed;std::map<std::tuple<unsigned,unsigned,unsigned,bool>,unsigned> ids;
  for(unsigned i=0;i<2000;++i)for(unsigned w:{1u,7u,32u,127u,128u,512u})for(unsigned f:{6u,2u,25u,36u,22u}){
-  bool depth=f==22;auto* r=mixed.ObtenerResuelta(0x1F500000,w,w,f,false,depth);
+  bool depth=f==22; if(!mixed.band_index_.Prepare(mixed.resueltas_))std::abort();auto* r=mixed.ObtenerResuelta(0x1F500000,w,w,f,false,depth);
+  if(!mixed.band_index_.Prepare(mixed.resueltas_))std::abort();
+  const auto& candidates=mixed.band_index_.Candidates(w,r->imagen.profundidad);
+  if(candidates.size()!=1||candidates[0].second!=r)std::abort();
   auto key=std::make_tuple(w,w,f,depth);auto it=ids.find(key);
   if(it==ids.end()){ids[key]=r->imagen.serie;r->imagen.content=r->imagen.serie*13;r->escrita=true;}
   else if(it->second!=r->imagen.serie||r->imagen.content!=r->imagen.serie*13||!r->escrita)std::abort();
@@ -79,7 +84,7 @@ args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20',
 p=subprocess.run(['cmd.exe','/d','/c',str(work/'build.cmd')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 p=subprocess.run([str(work/'check.exe')],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 cycles,guards,old_images,new_images,old_profiles,new_profiles=map(int,p.stdout.split())
-report=dict(result='PASS',production_cache_method_used=True,production_profiler_guard_used=True,
+report=dict(result='PASS',production_cache_method_used=True,production_band_index_invalidation_executed=True,production_profiler_guard_used=True,
  cache_cycles=cycles,profile_guard_cases=guards,old_images_created=old_images,new_images_created=new_images,
  old_disabled_interval_profile_passes=old_profiles,new_disabled_interval_profile_passes=new_profiles,
  thirty_format_size_combinations_preserve_image_identity_and_content=True,alternate_sampler_address_low32_abi_preserved=True,

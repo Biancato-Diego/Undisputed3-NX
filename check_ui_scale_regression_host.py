@@ -38,5 +38,5 @@ result=dict(result='PASS',captured_text_draws=total,captures=captures,
     ui_source_sha256=hashlib.sha256((root/'game/ports/switch/graphics/ui_canvas.inc').read_bytes()).hexdigest(),
     generated_draw_source_sha256=hashlib.sha256((root/'game/ports/switch/graphics/dibujos.cpp').read_bytes()).hexdigest(),
     switch_image_verified=False,full_preview_feet_fixed=False)
-(root/'reports/ui-scale-regression-host-0.141.json').write_text(json.dumps(result,indent=2))
+(root/'reports/ui-scale-regression-host-0.150.json').write_text(json.dumps(result,indent=2))
 print(json.dumps(result,indent=2))

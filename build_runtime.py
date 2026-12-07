@@ -187,12 +187,17 @@ def compile_unit(src):
         dependencies=hashlib.sha256((root/'game/ports/switch/audio_delivery.inc').read_bytes()).hexdigest()
     if key == 'file_import_checks':
         dependencies = hashlib.sha256((root / 'runtime/startup_asset_manifest.h').read_bytes()).hexdigest()
-    if key in ('title_input_switch','video_mode_switch','xboxkrnl_video_native'):
+    if key in ('title_input_switch','video_mode_switch','xboxkrnl_video_native','startup_probe_main'):
         dependencies=hashlib.sha256((root/'game/ports/switch/graphics/render_capture.inc').read_bytes()).hexdigest()
         dependencies = hashlib.sha256(dependencies.encode() + (root / 'game/ports/switch/graphics/overlay_state.inc').read_bytes() + (root / 'game/ports/switch/graphics/video_config.inc').read_bytes() + (root/'game/ports/switch/graphics/language_choice.inc').read_bytes()).hexdigest()
+    if key == 'title_input_switch':
+        dependencies=hashlib.sha256(dependencies.encode()+(root/'game/ports/switch/rumble_policy.inc').read_bytes()).hexdigest()
     if key == 'xboxkrnl_video_native':
         dependencies = hashlib.sha256(dependencies.encode() + (root / 'game/ports/switch/graphics/fullscreen_scaler.inc').read_bytes()).hexdigest()
+    if key in ('title_input_switch','video_mode_switch','xboxkrnl_video_native','startup_probe_main'):
+        dependencies=hashlib.sha256(dependencies.encode()+(root/'game/ports/switch/graphics/performance_controls.inc').read_bytes()).hexdigest()
     if key == 'video_mode_switch':
+        dependencies=hashlib.sha256(dependencies.encode()+(root/'game/ports/switch/graphics/adaptive_step.inc').read_bytes()).hexdigest()
         dependencies = hashlib.sha256(dependencies.encode() + (root/'game/ports/switch/graphics/frame_pacing.inc').read_bytes()).hexdigest()
         dependencies = hashlib.sha256(dependencies.encode() + (root/'game/ports/switch/graphics/guest_present_interval.inc').read_bytes()).hexdigest()
         dependencies = hashlib.sha256(dependencies.encode() + (root/'game/ports/switch/guest_fence_wait.inc').read_bytes()).hexdigest()

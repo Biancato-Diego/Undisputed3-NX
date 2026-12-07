@@ -54,7 +54,7 @@ int main(){std::mt19937 rng(114);unsigned cases=0;uint64_t oldpolls=0,newpolls=0
  printf("%u %u %u %u %u %llu %llu\n",cases,a.sleeps,b.sleeps,a.yields,b.yields,(unsigned long long)oldpolls,(unsigned long long)newpolls);
 }
 '''
-(w/'test.cpp').write_text(prefix+compare+method('Baseline',old)+method('Candidate',source)+main)
+(w/'test.cpp').write_text('#include "'+(root/'game/ports/switch/graphics/performance_measurements.inc').as_posix()+'"\n'+prefix+compare+method('Baseline',old)+method('Candidate',source)+main)
 args=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20','/EHsc','/O2','test.cpp','/Fe:test.exe'];cmd=w/'build.cmd';cmd.write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(args)+'\n');p=subprocess.run(['cmd.exe','/d','/c',str(cmd)],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 p=subprocess.run([str(w/'test.exe')],cwd=w,capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 cases,oldcalls,newcalls,oldyields,newyields,totalold,totalnew=map(int,p.stdout.split());r=dict(result='PASS',version=version+'.0',cases=cases,production_wait_reg_mem_executed=True,all_comparisons_timeout_cancel_and_short_packets=True,completion_latency_bound_ns=251000,typical_16ms_baseline_sleeps=oldcalls,typical_16ms_candidate_sleeps=newcalls,typical_16ms_baseline_yields=oldyields,typical_16ms_candidate_yields=newyields,total_baseline_sleeps=totalold,total_candidate_sleeps=totalnew,clock_sleep_and_memory_service_boundaries_modeled=True,source_sha256=hashlib.sha256((root/'game/ports/switch/graphics/ufc3_gpu.cpp').read_bytes()).hexdigest(),section_sha256=hashlib.sha256(section(source).encode()).hexdigest(),hardware_power_verified=False)

@@ -22,7 +22,7 @@ flags = ['-std=gnu++23', '-O2', '-D__SWITCH__', '-fPIE', '-ffunction-sections', 
          '-march=armv8-a+crc+crypto', '-mtune=cortex-a57', '-mtp=soft',
          *['-I' + str(p) for p in includes], '-isystem', 'C:/devkitPro/libnx/include']
 sources = [GPU/(n+'.cpp') for n in ('geometria', 'destinos', 'dibujos', 'texturas')]
-sources += [GPU / (n + '.cpp') if n in ('compilador', 'glsl') else SDK / ('src/ui/deko3d/' + n + '.cpp') for n in ('nucleo', 'compilador', 'glsl', 'cache_dksh')]
+sources += [GPU / (n + '.cpp') if n in ('nucleo', 'compilador', 'glsl') else SDK / ('src/ui/deko3d/' + n + '.cpp') for n in ('nucleo', 'compilador', 'glsl', 'cache_dksh')]
 sources += [GPU / (n + '.cpp') for n in ('presenter_switch', 'presentador_switch', 'ufc3_gpu', 'ufc3_shaders', 'ds_shader_library')]
 sources += [GPU / 'presenter_checks.cpp']
 # Generated graphics adapters deliberately use local headers; include them in

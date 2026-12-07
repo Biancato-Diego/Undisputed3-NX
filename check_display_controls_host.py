@@ -30,6 +30,12 @@ int main(){
  auto press=[&](int row){overlay::selection=row;in.Poll(0,1);in.Poll(overlay::kA,2);};
  press(8);check(!overlay::show_fps);press(8);check(overlay::show_fps);cases+=2;
  press(9);check(overlay::vsync);press(9);check(!overlay::vsync);cases+=2;
+ press(14);check(!performance::adaptive_step);press(14);check(performance::adaptive_step);cases+=2;
+ press(15);check(!performance::large_queue);press(15);check(performance::large_queue);cases+=2;
+ performance::step_percent=75;press(16);check(performance::step_percent==80);cases++;
+ in.Poll(0,1);in.Poll(overlay::kLeft,2);check(performance::step_percent==75);cases++;
+ performance::rumble_percent=0;press(17);check(performance::rumble_percent==25);cases++;
+ in.Poll(0,1);in.Poll(overlay::kLeft,2);check(performance::rumble_percent==0);performance::rumble_percent=100;cases++;
  press(10);check(overlay::output_frameskip==1);++cases;
  for(bool menu:{false,true})for(int skip:{0,1}){
   overlay::visible=menu;overlay::output_frameskip=skip;unsigned omitted=0;
@@ -75,4 +81,4 @@ p=subprocess.run(['cmd.exe','/d','/c',str(w/'build.cmd')],capture_output=True,te
 p=subprocess.run([str(w/'test.exe')],capture_output=True,text=True,cwd=w);assert p.returncode==0,p.stdout+p.stderr
 r=dict(result='PASS',cases=int(p.stdout),actual_production_headers_executed=True,menu_all_rows_both_languages=True,vsync_failed_apply_retried=True,hidden_hud_has_no_upload=True,frameskip_only_output=True,menu_never_skipped=True,aa_off_preserves_fsr=True,fsr_diagnostic_preserves_aa=True,hardware_performance_verified=False,auto_fps_toggle_and_reset=True)
 r['source_sha256']={n:hashlib.sha256((root/'game/ports/switch/graphics'/n).read_bytes()).hexdigest() for n in ('overlay_state.inc','overlay_draw.inc','overlay_geometry.inc','display_interval.inc')}
-(root/'reports/display-controls-host-0.141.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))
+(root/'reports/display-controls-host-0.150.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))

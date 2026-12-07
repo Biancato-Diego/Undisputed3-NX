@@ -15,10 +15,12 @@ cpp.write_text(r'''
 #include <cstdlib>
 #define REXLOG_INFO(...) ((void)0)
 #include "resolve_lifetime.inc"
-struct Image { struct { uint32_t bytes=0; } memoria; uint64_t version=1; bool contenido_invalido=false;uint32_t resuelta_base=0; };
+#include "resolve_band_index.inc"
+struct Image { uint32_t ancho=32;bool profundidad=false; struct { uint32_t bytes=0; } memoria; uint64_t version=1; bool contenido_invalido=false;uint32_t resuelta_base=0; };
 struct R {ufc3::gpu::resolve::Lifetime lifetime;Image imagen;uint32_t formato_guest=15;};
 struct T {uint64_t fotograma=12,siguiente=100,intervalo=39;bool muestra_valida=true;};
 struct RenderDk {
+ ufc3::gpu::resolve::BandIndex<R> band_index_;
  std::unordered_map<uint32_t,R> resueltas_;std::unordered_map<uint64_t,R> resueltas_otras_;
  std::unordered_map<uint64_t,Image> destinos_;std::unordered_map<uint64_t,T> texturas_;
  struct {bool pendiente=false;R* resuelta=nullptr;} frontal_;
@@ -55,7 +57,9 @@ int main(){
  r.resueltas_[2].lifetime.mirrored_work=5;
  r.frontal_={true,&r.resueltas_[3]};
  r.destinos_[1].contenido_invalido=true;r.destinos_[1].resuelta_base=4;
- r.texturas_.emplace(1,T{});r.SoltarResueltasReflejadas();
+ r.texturas_.emplace(1,T{});check(r.band_index_.Prepare(r.resueltas_));r.SoltarResueltasReflejadas();
+ check(r.band_index_.Prepare(r.resueltas_));check(r.band_index_.Candidates(32,false).size()==r.resueltas_.size());
+ for(const auto& [base,ptr]:r.band_index_.Candidates(32,false))check(ptr==&r.resueltas_.at(base));
  check(r.resueltas_.count(0)&&r.resueltas_.count(1)&&r.resueltas_.count(2)&&r.resueltas_.count(3)&&r.resueltas_.count(4));
  check(r.resueltas_.size()+r.resueltas_otras_.size()==64);
  check(r.deferred_bytes==(192ull<<20)&&r.generacion_texturas_==1&&r.texture_bindings_.clears==1);
@@ -71,5 +75,5 @@ cmd=['C:/BuildTools/VC/Tools/Llvm/x64/bin/clang-cl.exe','/nologo','/std:c++20','
 batch=work/'build.cmd';batch.write_text('@echo off\ncd /d "%~dp0"\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars64.bat" >nul\n'+subprocess.list2cmdline(cmd)+'\n')
 p=subprocess.run(['cmd.exe','/d','/c',str(batch)],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 cases=int(subprocess.check_output([str(exe)],text=True));assert cases==2182,cases
-result=dict(result='PASS',cases=cases,production_gc_executed=True,missing_readback_retained=True,in_flight_retained=True,recent_and_pinned_retained=True,guest_texture_recheck_forced=True,free_uses_existing_slot_fence=True,hardware_second_fight_verified=False,source_sha256=hashlib.sha256(body.encode()).hexdigest())
-(root/'reports/resolve-lifetime-host-0.141.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+result=dict(result='PASS',cases=cases,production_gc_executed=True,band_index_invalidated_after_gc=True,missing_readback_retained=True,in_flight_retained=True,recent_and_pinned_retained=True,guest_texture_recheck_forced=True,free_uses_existing_slot_fence=True,hardware_second_fight_verified=False,source_sha256=hashlib.sha256(body.encode()).hexdigest())
+(root/'reports/resolve-lifetime-host-0.150.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

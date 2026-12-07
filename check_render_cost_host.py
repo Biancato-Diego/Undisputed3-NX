@@ -1,7 +1,7 @@
 """Execute production timestamp admission, UI transform and exact shader cache."""
 from pathlib import Path
 import hashlib,json,subprocess,argparse
-parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.141');version=parser.parse_args().version
+parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.150');version=parser.parse_args().version
 r=Path(__file__).resolve().parent;w=r/('build/render-cost-'+version);w.mkdir(exist_ok=True)
 src=(r/'game/ports/switch/graphics/destinos.cpp').read_text()
 a=src.index('void RenderDk::MarcarGpu(');b=src.index('void RenderDk::LeerMarcasGpu(',a)

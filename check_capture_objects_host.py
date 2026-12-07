@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,json,hashlib,argparse
 from analyze_captured_objects import read_archive
-parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.141');version=parser.parse_args().version
+parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.150');version=parser.parse_args().version
 r=Path(__file__).resolve().parent;w=r/('build/capture-objects-'+version);w.mkdir(exist_ok=True)
 cpp=r'''
 #include "render_capture.inc"

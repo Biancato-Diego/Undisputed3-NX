@@ -61,4 +61,4 @@ for capture in (1,2,3):
 particles=[x for x in changed if x['capture']==2 and x['vs']in (139,155,218,498)]
 assert len(particles)>=125 and any(x['old_format']==20 and x['new_format']==32 for x in particles)
 proof=dict(result='PASS',original_vertex_programs=len(ids),captured_draws_rerouted=len(changed),standing_fight_particle_draws_rerouted=len(particles),real_capture_wrong_albedo_reproduced=True,xdk_vertex_s0_uses_fetch16=True,alu_false_positive_rejected=True,direct_fetch_precedence_preserved=True,pixel_sampler_mapping_unchanged=True,shader_library_modified=False,hardware_visual_fix_verified=False,examples=changed[:8],source_sha256=hashlib.sha256((ROOT/'game/ports/switch/graphics/vertex_texture_fetch.inc').read_bytes()).hexdigest())
-(ROOT/'reports/vertex-texture-fetch-host-0.141.json').write_text(json.dumps(proof,indent=2));print(p.stdout.strip());print(json.dumps({k:v for k,v in proof.items() if k!='examples'},indent=2))
+(ROOT/'reports/vertex-texture-fetch-host-0.150.json').write_text(json.dumps(proof,indent=2));print(p.stdout.strip());print(json.dumps({k:v for k,v in proof.items() if k!='examples'},indent=2))

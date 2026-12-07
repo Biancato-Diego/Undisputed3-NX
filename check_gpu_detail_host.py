@@ -40,7 +40,8 @@ int main(){
   if(!yes)check(n[0]==1&&n[1]==1&&n[2]==0&&n[3]==0);
  }
  // Actual presentation signature maps the complete540p pixel grid; openings
- // (PS385, or PS484 with depth test/attachment) remain untouched.
+ // with depth test/attachment remain untouched. The pixel-coordinate PS385
+ // submission selectors are intentionally admitted by the same basis guard.
  for(unsigned x=0;x<=960;x+=40)for(unsigned y=0;y<=540;y+=30){
   float n[]={1,1,0,0};check(CorrectBackground(211,484,0x00700530,false,c,vp,n));
   const float hx=((2.f*x/1280-1)*n[0]+n[2]+1)*480;
@@ -79,4 +80,4 @@ for folder in ['0.133','0.134']:
 assert len(fixtures)==5
 assert 'const bool repetir = false;' in (r/'game/ports/switch/graphics/dibujos.cpp').read_text()
 proof=dict(result='PASS',checks=int(p.stdout),capture_fixtures=fixtures,original_draws_only=True,max_detail_frames=3,only_after_gpu_fence=True,normal_mode_no_gpu_profile=True,hardware_skin_and_fps_verified=False,sources={n:hashlib.sha256((r/n).read_bytes()).hexdigest()for n in ['prepare_gpu_detail.py','game/ports/switch/graphics/ui_canvas.inc','game/ports/switch/graphics/dibujos.cpp','game/ports/switch/graphics/destinos.cpp','game/ports/switch/graphics/ufc3_gpu.cpp']})
-(r/'reports/gpu-detail-host-0.141.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))
+(r/'reports/gpu-detail-host-0.150.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))
