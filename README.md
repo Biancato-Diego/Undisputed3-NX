@@ -8,7 +8,7 @@ Fighter selection and rendered fights are working. Performance, audiovisual corr
 
 ## Download and install
 
-**Already have the port installed?** Download the [0.141 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.141.0/Undisputed3-NX-0.141-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.141-update.zip`.
+**Already have the port installed?** Download the [0.150 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.150.0/Undisputed3-NX-0.150-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.150-update.zip`.
 
 Fully close the game, extract the ZIP, and merge its `switch` folder into the root of your SD card. Replace only `switch/ufc3/ufc3-runtime.nro`; keep your existing game data, shader libraries, saves, settings, and forwarder.
 
@@ -58,22 +58,18 @@ Recent heavy-scene samples put native GPU work around **21–23 ms**, with sampl
 
 Earlier handheld sessions reported roughly **8–10 W** under different clocks and conditions. A 5 W gameplay target has not been demonstrated. Lower resolution alone has not delivered the required performance improvement.
 
-## What changed in snapshot 0.141
+## What changed in this snapshot — 0.150
 
-- Restore a common 720p coordinate basis for packed vector text and pixel sprites in 540p. The 0.140 captures showed text and backgrounds receiving different transforms, displacing labels throughout menus, loading screens, presentations and in-fight UI.
-- Remove the partial fighter-preview camera fit introduced in 0.140. It changed the animated 3D phase while other preview phases kept their original size. The original camera is restored; full lower-leg/foot framing remains open.
-- Retain the vertex texture fetch correction. The tester confirmed the raised object on the mat disappeared in 0.140. FSR 1, graphics preferences and the existing FPS HUD are retained.
-
-The regression checks cover 202 captured packed-text draws, plus the original UI shader using the title's actual 720p caller coordinate basis. Console confirmation of this repair is pending. Stable ten-second windows in the preceding 0.140 test averaged **40.5 FPS** (38.8–41.2), with **20.22–21.34 ms GPU time**; this is not a whole-fight average. No new 0.141 FPS or battery gain is claimed. [Details](docs/BUGFIXES-0.141.md).
+The animated fighter preview now prepares and clears its extra color/depth rows once per frame and target set. The submission-selector scale adjustment is restricted to its captured texture signature so it cannot broadly rescale opening content. The referee/arena and submission fixes reported working in 0.149 are retained. The native build, 55 verification programs and independent artifact checks passed, but **the final 0.150 selection and opening images still require console confirmation**. No new FPS or battery gain is claimed. [Release details](docs/BUGFIXES-0.150.md).
 
 ## Known issues and testing gaps
 
-- Fighter-selection animations can cut off the lower legs/feet. The partial preview fit was removed in 0.141 after it caused a size change between preview phases; complete framing remains open.
+- Fighter-selection lower legs/feet remain a visual regression-test case. Version 0.150 changes the preparation of the preview's extra rows; Switch confirmation is pending.
 
 - Combat remains below the intended 60 FPS rate and can feel slow. Walkouts, cutscenes, and victory sequences often run more smoothly.
 - Commentary can stutter. Fighter introductions and judges' announcements have sometimes stopped progressing until the scene was skipped.
 - One or more UFC ring-card character materials can show a green face and a dark or black body. This has been intermittent and is not conclusively fixed across all variants.
-- A small raised/red object or spot can appear near the center of the mat before the first strike. Its cause is not confirmed.
+- The tester reported the raised mat object removed after the vertex-texture-fetch correction; other arenas/modes remain regression-test cases.
 - Lower-resolution modes have had incorrect scaling in menus, backgrounds, opening videos, and replay transitions. These paths need further regression testing.
 - Earlier builds had fight-start/get-up crashes, CPU-versus-CPU crashes, and a post-fight black-screen stall. These remain regression-test cases; they have not all been reproduced on 0.136.
 - Career, tournaments, character creation, tutorials, and extended sessions have not been comprehensively validated.

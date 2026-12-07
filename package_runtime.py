@@ -17,8 +17,12 @@ if len(rows) != report['runtime_units'] or any(row['returncode'] for row in rows
     raise SystemExit('Compilation report does not describe a complete successful build')
 if report.get('npc_profile_one_shot'):
     (dist/'switch/ufc3/npc_profile.flag').write_bytes(b'')
-if report.get('gpu_profile_one_shot'):
+if report.get('gpu_profile_pack_flag',False):
     (dist/'switch/ufc3/gpu_profile.flag').write_bytes(b'')
+elif (dist/'switch/ufc3/gpu_profile.flag').exists():
+    (dist/'switch/ufc3/gpu_profile.flag').unlink()
+if report.get('cpu_profile_one_shot'):
+    (dist/'switch/ufc3/cpu_profile.flag').write_bytes(b'')
 licenses = dist / 'LICENSES'
 licenses.mkdir(parents=True, exist_ok=True)
 source = root / 'external/rexglue-source/rexglue-sdk-0.10.0'
@@ -98,8 +102,10 @@ if report.get('graphics_backend_integrated'):
     files.append(target)
 if report.get('npc_profile_one_shot'):
     files.append(dist/'switch/ufc3/npc_profile.flag')
-if report.get('gpu_profile_one_shot'):
+if report.get('gpu_profile_pack_flag',False):
     files.append(dist/'switch/ufc3/gpu_profile.flag')
+if report.get('cpu_profile_one_shot'):
+    files.append(dist/'switch/ufc3/cpu_profile.flag')
 version = report['version'].removesuffix('.0')
 package = root / ('ufc3-switch-runtime-' + version + '.zip')
 with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:

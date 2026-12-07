@@ -54,7 +54,7 @@ put('dibujos.cpp',pipeline_draws((OUT/'dibujos.cpp').read_text()))
 destinos=(SDK/'src/x360/deko/destinos.cpp').read_text(encoding='utf-8')
 destinos=rewrite(destinos,'constexpr uint32_t kBytesLecturaRanura = 256u << 10;',
                  'constexpr uint32_t kBytesLecturaRanura = 4u << 20; // UFC3 cube/character readback burst')
-put('destinos.cpp',cpu_destinos(fsr_destinos(overlay_destinos(patch_render_performance(patch_resolve_clears(material.destinos(patch_destinos(destinos)))).replace('"capturas"','"capturas-0.141"')))))
+put('destinos.cpp',cpu_destinos(fsr_destinos(overlay_destinos(patch_render_performance(patch_resolve_clears(material.destinos(patch_destinos(destinos)))).replace('"capturas"','"capturas-0.150"')))))
 put('texturas.cpp',patch_fetch_policy(material.texturas(patch_texturas((SDK/'src/x360/deko/texturas.cpp').read_text(encoding='utf-8')))))
 
 put('destinos.cpp',pipeline_destinos((OUT/'destinos.cpp').read_text()))
@@ -501,7 +501,29 @@ import prepare_capture_objects
 put("include/rex/x360/deko/render.h",prepare_capture_objects.header((OUT/"include/rex/x360/deko/render.h").read_text()))
 put("dibujos.cpp",prepare_capture_objects.draws((OUT/"dibujos.cpp").read_text()))
 put("destinos.cpp",prepare_capture_objects.destinos((OUT/"destinos.cpp").read_text()))
-put("dibujos.cpp",(OUT/"dibujos.cpp").read_text().replace('"capturas-0.141"','ufc3::gpu::capture::SessionFolder()'))
+put("dibujos.cpp",(OUT/"dibujos.cpp").read_text().replace('"capturas-0.150"','ufc3::gpu::capture::SessionFolder()'))
 
 import prepare_vertex_texture_fetch
 put("dibujos.cpp",prepare_vertex_texture_fetch.draws((OUT/"dibujos.cpp").read_text()))
+
+import prepare_performance_measurements
+put("ufc3_gpu.cpp",prepare_performance_measurements.gpu((OUT/"ufc3_gpu.cpp").read_text()))
+put("destinos.cpp",prepare_performance_measurements.destinos((OUT/"destinos.cpp").read_text()))
+put("texturas.cpp",prepare_performance_measurements.textures((OUT/"texturas.cpp").read_text()))
+
+import prepare_fixed_state_cache
+put("include/rex/x360/deko/render.h",prepare_fixed_state_cache.header((OUT/"include/rex/x360/deko/render.h").read_text()))
+put("dibujos.cpp",prepare_fixed_state_cache.draws((OUT/"dibujos.cpp").read_text()))
+put("destinos.cpp",prepare_fixed_state_cache.destinos((OUT/"destinos.cpp").read_text()))
+
+import prepare_copy_shader_work
+put("include/rex/x360/deko/render.h",prepare_copy_shader_work.header((OUT/"include/rex/x360/deko/render.h").read_text()))
+put("destinos.cpp",prepare_copy_shader_work.destinos((OUT/"destinos.cpp").read_text()))
+put("ufc3_gpu.cpp",prepare_copy_shader_work.gpu((OUT/"ufc3_gpu.cpp").read_text()))
+
+import prepare_queue_policy
+prepare_queue_policy.write(ROOT)
+
+import prepare_preview_clip
+put("include/rex/x360/deko/render.h",prepare_preview_clip.header((OUT/"include/rex/x360/deko/render.h").read_text()))
+put("dibujos.cpp",prepare_preview_clip.draws((OUT/"dibujos.cpp").read_text()))

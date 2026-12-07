@@ -8,7 +8,9 @@ def header(t):
 def draws(t):
  t=once(t,'  ufc3::gpu::ui_canvas::Correct(p.vs->numero,r+kRegConstantesVs,viewport,ndc);',
  '''  ufc3::gpu::ui_canvas::Correct(p.vs->numero,r+kRegConstantesVs,viewport,ndc);
-  ufc3::gpu::ui_canvas::CorrectBackground(p.vs->numero,ps?ps->numero:0,control_profundidad,claves[4]!=0,r+kRegConstantesVs,viewport,ndc);''')
+  ufc3::gpu::ui_canvas::CorrectBackground(p.vs->numero,ps?ps->numero:0,control_profundidad,claves[4]!=0,r+kRegConstantesVs,viewport,ndc);
+  ufc3::gpu::ui_canvas::CorrectPortraitVideo(p.vs->numero,ps?ps->numero:0,control_profundidad,claves[4]!=0,r+kRegFetch,r+kRegConstantesVs,viewport,ndc);
+  ufc3::gpu::ui_canvas::CorrectSubmissionSelectors(p.vs->numero,ps?ps->numero:0,control_profundidad,claves[4]!=0,r+kRegFetch,r+kRegConstantesVs,viewport,ndc);''')
  return once(t,'const bool repetir = marcar && repetible && dibujos_en_pase_ == 0 && perfil_marcas_.size() + 5 < kMarcasPerfil;',
  'const bool repetir = false; // diagnostic timestamps observe original draws only; never replay a draw')
 
@@ -20,13 +22,13 @@ def gpu(t):
     if(std::filesystem::exists(flag,profile_error)){
       detail=std::filesystem::remove(flag,profile_error)&&!profile_error;
       if(detail){
-        if(FILE* f=std::fopen("sdmc:/switch/ufc3/gpu_fight_0141.txt","wb")){
-          std::fputs("UFC3 GPU detail0.141; max3 original combat frames; serialized draw timestamps distort this frame; not a production FPS benchmark\\n",f);std::fclose(f);
+        if(FILE* f=std::fopen("sdmc:/switch/ufc3/gpu_fight_0150.txt","wb")){
+          std::fputs("UFC3 GPU detail0.150; max3 original combat frames; serialized draw timestamps distort this frame; not a production FPS benchmark\\n",f);std::fclose(f);
         }
       }
     }
     REXCVAR_SET(nfsmw_dk_perfil_gpu_s,detail?20:0);
-    REXLOG_INFO("[gpu-detail] enabled={} max3 frames; combat-like draws>=800;20s spacing; no replayed draws; gpu_fight_0141.txt",detail);''')
+    REXLOG_INFO("[gpu-detail] enabled={} max3 frames; combat-like draws>=800;20s spacing; no replayed draws; gpu_fight_0150.txt",detail);''')
 
 def destinos(t):
  t=once(t,'    InformeDelPerfil();\n    perfil_pendiente_ = false;',
@@ -41,7 +43,7 @@ def destinos(t):
  a=t.index('void RenderDk::InformeDelPerfil()');b=t.index('// ---- Statistics for the system',a)
  p=t[a:b]
  p=p.replace('void RenderDk::InformeDelPerfil() {', '''void RenderDk::InformeDelPerfil() {
-  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0141.txt","ab");
+  FILE* detail_file=std::fopen("sdmc:/switch/ufc3/gpu_fight_0150.txt","ab");
   auto detail_log=[&](auto format,auto&&...args){
     const auto line=fmt::format(fmt::runtime(format),std::forward<decltype(args)>(args)...);
     REXLOG_INFO("{}",line);
