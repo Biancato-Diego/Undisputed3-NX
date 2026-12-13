@@ -2,15 +2,15 @@
 
 The GitHub source ZIP is **not a playable installation package**. [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases) provide NRO updates for an **existing compatible installation**. The update does not include the original game data, a forwarder NSP, or the required game shader libraries. Keep those files from your existing installation. A complete clean-checkout build workflow is still being consolidated; see [BUILD.md](BUILD.md).
 
-## Quick update to 0.139
+## Quick update to 0.171
 
-1. Fully close the game and back up your existing `switch/ufc3/` directory.
-2. Download `Undisputed3-NX-0.139-update.zip` from the 0.139 release and extract it.
-3. Merge its `switch` directory into the root of the SD card, replacing only `switch/ufc3/ufc3-runtime.nro`.
-4. Keep your existing game data, shader libraries, saves, caches, settings, and forwarder.
-5. Launch the game again. No NSP reinstallation is needed if the existing forwarder already targets this NRO path.
+1. Fully close the game and back up the existing `switch/ufc3/ufc3-runtime.nro`.
+2. Download **[ufc3-runtime.nro](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.171.0/ufc3-runtime.nro)** from release 0.171.
+3. Replace only `switch/ufc3/ufc3-runtime.nro` on the SD card.
+4. Keep existing game data, shader libraries, saves, caches, settings, and forwarder.
+5. Launch the game again. An existing forwarder that targets this NRO path does not need to be reinstalled.
 
-Alternatively, download `ufc3-runtime.nro` directly and replace that same file. The accompanying ZIP includes the notices and instructions. This update cannot create a working installation from game data alone; the matching shader libraries and other prerequisites must already be present.
+This is an NRO-only update for an existing compatible installation. It includes the runtime fixes; no replacement external shader libraries or NSP are needed for this update. It cannot supply missing game data or shader-library prerequisites for a first-time installation.
 
 ## Requirements
 
