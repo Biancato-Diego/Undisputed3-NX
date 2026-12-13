@@ -2,15 +2,15 @@
 
 An experimental Nintendo Switch port of **UFC Undisputed 3**, developed by **Diego Biancato** using static recompilation, a native Switch runtime, and a deko3d graphics backend.
 
-Fighter selection and rendered fights are working. Performance, audiovisual correctness, and stability are still under development; consistent full-speed 60 FPS combat has **not** been achieved.
+Fighter selection, rendered fights, and the tested Career Mode character-creation and tutorial paths are working. Performance, audiovisual correctness, and stability are still under development; consistent full-speed 60 FPS combat has **not** been achieved.
 
 **The Git source tree is a source snapshot, not a complete game distribution.** It contains no original game files, recompiled game executables, extracted game shaders, NRO/NSP packages, console keys, saves, or captures. [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases) provide runtime updates for existing compatible installations; they do not include the original game data or the required game shader libraries. The public clean-checkout build process is not yet complete or verified.
 
 ## Download and install
 
-**Already have the port installed?** Download the [0.150 update ZIP](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.150.0/Undisputed3-NX-0.150-update.zip), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `Undisputed3-NX-0.150-update.zip`.
+**Already have the port installed?** Download the [0.171 NRO](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.171.0/ufc3-runtime.nro), or open [Releases](https://github.com/Biancato-Diego/Undisputed3-NX/releases), expand **Assets**, and select `ufc3-runtime.nro`. This release has one attached runtime file.
 
-Fully close the game, extract the ZIP, and merge its `switch` folder into the root of your SD card. Replace only `switch/ufc3/ufc3-runtime.nro`; keep your existing game data, shader libraries, saves, settings, and forwarder.
+Fully close the game and replace `switch/ufc3/ufc3-runtime.nro` on the SD card. Keep your existing game data, shader libraries, saves, settings, caches, and forwarder. No ZIP extraction or NSP reinstallation is needed for this update.
 
 **Starting from scratch?** There is currently no complete first-time installation bundle in this repository. You need the complete extracted files from your own compatible Xbox 360 game copy, the runtime, and compatible locally generated shader libraries. The NRO-only update cannot supply the missing data or libraries. The original commercial game is not included in any download here.
 
@@ -58,9 +58,11 @@ Recent heavy-scene samples put native GPU work around **21–23 ms**, with sampl
 
 Earlier handheld sessions reported roughly **8–10 W** under different clocks and conditions. A 5 W gameplay target has not been demonstrated. Lower resolution alone has not delivered the required performance improvement.
 
-## What changed in this snapshot — 0.150
+## What changed in the latest release — 0.171
 
-The animated fighter preview now prepares and clears its extra color/depth rows once per frame and target set. The submission-selector scale adjustment is restricted to its captured texture signature so it cannot broadly rescale opening content. The referee/arena and submission fixes reported working in 0.149 are retained. The native build, 55 verification programs and independent artifact checks passed, but **the final 0.150 selection and opening images still require console confirmation**. No new FPS or battery gain is claimed. [Release details](docs/BUGFIXES-0.150.md).
+**Career Mode is playable in the tested fighter-creation and tutorial flows.** The runtime includes custom-body and skin-generation corrections, live tattoo previews while browsing designs, and the 0.171 editor-framing correction for fighter rotation and camera transitions. Physical-memory probes avoid unnecessary page searches and report expected allocation refusals in bounded summaries while retaining genuine system errors.
+
+The native build, 55 regression programs, replay of 30 captured editor states, and 1,074 synthetic continuous camera states passed local validation. The latest rotation change still needs confirmation across every editing panel on the Switch; full career progression and extended sessions have not been comprehensively validated. No new FPS or battery result is claimed. [Download the NRO](https://github.com/Biancato-Diego/Undisputed3-NX/releases/download/v0.171.0/ufc3-runtime.nro).
 
 ## Known issues and testing gaps
 
@@ -72,7 +74,7 @@ The animated fighter preview now prepares and clears its extra color/depth rows 
 - The tester reported the raised mat object removed after the vertex-texture-fetch correction; other arenas/modes remain regression-test cases.
 - Lower-resolution modes have had incorrect scaling in menus, backgrounds, opening videos, and replay transitions. These paths need further regression testing.
 - Earlier builds had fight-start/get-up crashes, CPU-versus-CPU crashes, and a post-fight black-screen stall. These remain regression-test cases; they have not all been reproduced on 0.136.
-- Career, tournaments, character creation, tutorials, and extended sessions have not been comprehensively validated.
+- Career character creation and tutorial fights are playable in the tested paths. Full career progression, tournaments, every editing-panel rotation state, and extended sessions still need broader validation.
 
 Earlier missing 3D rendering, crowd geometry corruption, and hair cutout problems have been addressed, but material-specific regressions remain possible. See [STATUS.md](docs/STATUS.md) before reporting a feature as fully supported.
 
@@ -86,6 +88,8 @@ Earlier missing 3D rendering, crowd geometry corruption, and hair cutout problem
 **Quick language change:** hold **ZL + ZR + Minus (−)** for about one second, select **Idioma / Language**, choose **Português** or **English**, close the menu, fully close the software, and launch it again. This changes supported text and menus; it does not provide additional voice packs.
 
 ## Development and publication
+
+The latest release is an NRO-only runtime update. The repository's developer source snapshot remains separate from the newer runtime binaries.
 
 Keep game inputs in the ignored `private/` directory. Recompiled game sources, game shader libraries, caches, and packaged executables remain local. Before contributing or publishing files, run:
 
